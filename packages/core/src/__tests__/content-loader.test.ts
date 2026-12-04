@@ -34,13 +34,13 @@ describe("content-loader", () => {
 
     const drillsDir = path.join(CONTENT_DIR, "drills");
     const count1 = loadDrills(db, drillsDir);
-    expect(count1).toBe(153);
-    expect(getAllDrills(db)).toHaveLength(153);
+    expect(count1).toBe(241);
+    expect(getAllDrills(db)).toHaveLength(241);
     expect(CanonicalDrillSchema.parse(JSON.parse(getAllDrills(db)[0].content_json)).drill_id).toBeTruthy();
 
     const count2 = loadDrills(db, drillsDir);
-    expect(count2).toBe(153);
-    expect(getAllDrills(db)).toHaveLength(153);
+    expect(count2).toBe(241);
+    expect(getAllDrills(db)).toHaveLength(241);
   });
 
   it("loads truth-rich exemplar drills with authored history, steps, and pool contrast", () => {
@@ -73,7 +73,7 @@ describe("content-loader", () => {
   it("loads all content with loadAllContent", () => {
     const result = loadAllContent(db, CONTENT_DIR);
     expect(result.nodes).toBe(51);
-    expect(result.drills).toBe(153);
+    expect(result.drills).toBe(241);
   });
 
   it("returns 0 for non-existent directories", () => {
