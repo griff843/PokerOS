@@ -29,10 +29,12 @@ interface RepScreenProps {
   dayKey: string;
   track: ReactNode;
   onSaved: (result: CoachRepResult) => void;
+  /** Grading an explanation can settle a repair after the hand was saved. */
+  onRepair: (repair: RepairChange) => void;
   onNext: () => void;
 }
 
-export function RepScreen({ rep, dayKey, track, onSaved, onNext }: RepScreenProps) {
+export function RepScreen({ rep, dayKey, track, onSaved, onRepair, onNext }: RepScreenProps) {
   const { drill, reason } = rep;
   const [step, setStep] = useState<Step>("act");
   const [action, setAction] = useState<string | null>(null);
@@ -220,6 +222,7 @@ export function RepScreen({ rep, dayKey, track, onSaved, onNext }: RepScreenProp
             words={rep.teachBack ? words : null}
             reasonId={reasonId}
             heading={heading}
+            onRepair={onRepair}
             onNext={onNext}
           />
         ) : null}
@@ -251,10 +254,11 @@ interface RevealProps {
   words: string | null;
   reasonId: string | null;
   heading: React.RefObject<HTMLHeadingElement>;
+  onRepair: (repair: RepairChange) => void;
   onNext: () => void;
 }
 
-function Reveal({ rep, result, attemptId, firstLabel, secondLabel, words, reasonId, heading, onNext }: RevealProps) {
+function Reveal({ rep, result, attemptId, firstLabel, secondLabel, words, reasonId, heading, onRepair, onNext }: RevealProps) {
   const { drill, truth } = rep;
   const [repair, setRepair] = useState<RepairChange | null>(result.repair);
   const [graded, setGraded] = useState<boolean | null>(words === null ? true : null);
@@ -276,7 +280,10 @@ function Reveal({ rep, result, attemptId, firstLabel, secondLabel, words, reason
       });
       if (!response.ok) throw new Error();
       const saved: TeachBackResult = await response.json();
-      if (saved.repair) setRepair(saved.repair);
+      if (saved.repair) {
+        setRepair(saved.repair);
+        onRepair(saved.repair);
+      }
       setGraded(matched);
     } catch {
       setGradeError(true);

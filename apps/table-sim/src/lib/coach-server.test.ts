@@ -105,6 +105,19 @@ describe("coach loop persistence", () => {
     expect(loadRatings().find((card) => card.key === miss.concept)).toMatchObject({ provenMistakes: 1, openMistakes: 0, explained: 2 });
   });
 
+  it("ignores a second tab's copy of a repair that already moved on", () => {
+    play(loadToday({ now: START }).reps[0], loadToday({ now: START }).dayKey, false, START);
+    let now = START;
+    for (const [stage, gap] of [1, 3, 7].entries()) {
+      now = new Date(now.getTime() + gap * DAY_MS);
+      const today = loadToday({ now });
+      const repair = today.reps.find((rep) => rep.mistakeId)!;
+      expect(play(repair, today.dayKey, true, now).repair).toMatchObject({ stage: stage + 1 });
+      expect(play(repair, today.dayKey, true, now).repair).toBeNull();
+      expect(rows("SELECT stage, status FROM mistakes")).toEqual([{ stage: stage + 1, status: "open" }]);
+    }
+  });
+
   it("deals a full day for three straight weeks", () => {
     for (let d = 0; d < 21; d += 1) {
       const now = new Date(START.getTime() + d * DAY_MS);

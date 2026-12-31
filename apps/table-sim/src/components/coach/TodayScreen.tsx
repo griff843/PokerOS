@@ -55,6 +55,7 @@ export function TodayScreen() {
         dayKey={today.dayKey}
         track={<DayTrack before={today.done} beforeClean={today.clean} results={results} total={today.target} now={today.done + index} />}
         onSaved={(result) => setResults((current) => [...current, result])}
+        onRepair={(repair) => setResults((current) => current.map((result, i) => (i === current.length - 1 ? { ...result, repair } : result)))}
         onNext={() => setIndex(index + 1)}
       />
     );

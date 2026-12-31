@@ -254,7 +254,7 @@ export function submitRep(input: CoachRepSubmission, now = new Date()): CoachRep
 
     if (input.mistakeId) {
       const mistake = getMistake(db, input.mistakeId);
-      if (!mistake || mistake.status === "proven") return { ...base, repair: null };
+      if (!mistake || !canSettle(mistake, now)) return { ...base, repair: null };
       // An explained repair is settled when the player grades the explanation.
       if (clean && teachBack) return { ...base, repair: describeRepair(mistake, "awaiting_grade") };
       return { ...base, repair: settleRepair(db, mistake, { attemptId: input.attemptId, drillId: drill.drill_id, clean, explained: false }, now) };
@@ -282,6 +282,11 @@ export function submitRep(input: CoachRepSubmission, now = new Date()): CoachRep
 
 function labelFor(drill: CanonicalDrill, action: string): string {
   return drill.options.find((option) => option.key.toUpperCase() === action.toUpperCase())?.label ?? action;
+}
+
+/** A second tab can submit a repair that has already moved on. Only a due one counts. */
+function canSettle(mistake: MistakeRow, now: Date): boolean {
+  return mistake.status === "open" && new Date(mistake.due_at).getTime() <= now.getTime();
 }
 
 function settleRepair(
@@ -317,7 +322,7 @@ export function gradeExplanation(attemptId: string, matched: boolean, now = new 
     gradeTeachBack(db, attemptId, matched);
 
     const mistake = teachBack.mistake_id ? getMistake(db, teachBack.mistake_id) : undefined;
-    if (!mistake || mistake.status === "proven" || getMistakeRep(db, attemptId)) return { repair: null };
+    if (!mistake || !canSettle(mistake, now) || getMistakeRep(db, attemptId)) return { repair: null };
     const attempt = getAttempt(db, attemptId);
     return {
       repair: settleRepair(db, mistake, {
