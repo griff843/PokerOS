@@ -120,7 +120,7 @@ export function RangeSupportCard({
   title?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-emerald-500/18 bg-[linear-gradient(180deg,rgba(16,185,129,0.1),rgba(7,18,24,0.92))] p-4 space-y-4 shadow-[0_18px_50px_rgba(16,185,129,0.08)]">
+    <div className="rounded-2xl border border-emerald-500/18 bg-[linear-gradient(180deg,rgba(94,155,208,0.1),rgba(30,8,14,0.92))] p-4 space-y-4 shadow-[0_18px_50px_rgba(94,155,208,0.08)]">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-200/80">{title ?? rangeView.title}</p>
         <p className="mt-2 text-sm leading-6 text-gray-300">{rangeView.subtitle}</p>
@@ -230,7 +230,7 @@ export function CoachDiagnosisCard({ diagnosis }: { diagnosis: TransparencyDiagn
   }
 
   return (
-    <div className="rounded-2xl border border-amber-500/20 bg-[linear-gradient(180deg,rgba(245,158,11,0.12),rgba(15,23,42,0.92))] p-4 space-y-3 shadow-[0_18px_50px_rgba(245,158,11,0.08)]">
+    <div className="rounded-2xl border border-amber-500/20 bg-[linear-gradient(180deg,rgba(245,158,11,0.12),rgba(30,8,14,0.92))] p-4 space-y-3 shadow-[0_18px_50px_rgba(245,158,11,0.08)]">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-amber-200/80">Coach Diagnosis</p>
         <p className="mt-2 text-base font-semibold leading-7 text-amber-50">{diagnosis.headline}</p>

@@ -1,0 +1,18 @@
+{
+  "node_id": "threebet_01",
+  "name": "Choosing 3-Bets by Blockers and Folds",
+  "version": "1.0.0",
+  "context": {
+    "player_count_flop": 2,
+    "position": "IP",
+    "street": "preflop",
+    "pot_type": "SRP"
+  },
+  "triggers": [
+    "preflop_3bet",
+    "blocker_effect"
+  ],
+  "defaults": {
+    "population_toggle": "B"
+  }
+}

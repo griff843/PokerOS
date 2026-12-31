@@ -257,6 +257,44 @@ const MIGRATIONS: string[] = [
     selected_drill_ids_json TEXT NOT NULL DEFAULT '[]'
   )`,
 
+  `CREATE TABLE IF NOT EXISTS mistakes (
+    mistake_id TEXT PRIMARY KEY,
+    concept TEXT NOT NULL,
+    drill_id TEXT NOT NULL REFERENCES drills(drill_id),
+    attempt_id TEXT NOT NULL UNIQUE REFERENCES attempts(attempt_id),
+    created_at TEXT NOT NULL,
+    chosen_action TEXT NOT NULL,
+    correct_action TEXT NOT NULL,
+    reasoning_only INTEGER NOT NULL DEFAULT 0,
+    stage INTEGER NOT NULL DEFAULT 0,
+    due_at TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',
+    lapses INTEGER NOT NULL DEFAULT 0
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS mistake_reps (
+    attempt_id TEXT PRIMARY KEY REFERENCES attempts(attempt_id),
+    mistake_id TEXT NOT NULL REFERENCES mistakes(mistake_id),
+    drill_id TEXT NOT NULL REFERENCES drills(drill_id),
+    ts TEXT NOT NULL,
+    passed INTEGER NOT NULL,
+    stage_before INTEGER NOT NULL,
+    stage_after INTEGER NOT NULL
+  )`,
+
+  `CREATE TABLE IF NOT EXISTS teach_backs (
+    attempt_id TEXT PRIMARY KEY REFERENCES attempts(attempt_id),
+    mistake_id TEXT REFERENCES mistakes(mistake_id),
+    drill_id TEXT NOT NULL REFERENCES drills(drill_id),
+    concept TEXT NOT NULL,
+    ts TEXT NOT NULL,
+    text TEXT NOT NULL,
+    complete INTEGER NOT NULL,
+    matched INTEGER
+  )`,
+
+  `CREATE INDEX IF NOT EXISTS idx_mistakes_due ON mistakes(status, due_at)`,
+  `CREATE INDEX IF NOT EXISTS idx_mistake_reps_mistake ON mistake_reps(mistake_id, ts)`,
   `CREATE INDEX IF NOT EXISTS idx_drills_node ON drills(node_id)`,
   `CREATE INDEX IF NOT EXISTS idx_attempts_drill ON attempts(drill_id)`,
   `CREATE INDEX IF NOT EXISTS idx_attempts_ts ON attempts(ts DESC)`,

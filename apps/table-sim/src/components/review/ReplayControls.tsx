@@ -51,7 +51,7 @@ export function ReplayControls({
               onClick={() => onSelectStreet(street)}
               className={`rounded-xl border px-3 py-3 text-sm font-semibold transition-all ${
                 active
-                  ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-100 shadow-[0_12px_28px_rgba(16,185,129,0.12)]"
+                  ? "border-emerald-500/40 bg-emerald-500/12 text-emerald-100 shadow-[0_12px_28px_rgba(94,155,208,0.12)]"
                   : "border-gray-700 bg-gray-800/80 text-gray-300 hover:bg-gray-800"
               }`}
             >

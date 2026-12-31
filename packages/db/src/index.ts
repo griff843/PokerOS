@@ -6,6 +6,7 @@ import { runMigrations } from "./migrations";
 export { runMigrations } from "./migrations";
 export * from "./engine-manifest";
 export * from "./repository";
+export * from "./coach-repository";
 
 const DEFAULT_DB_DIR = ".local";
 const DEFAULT_DB_NAME = "coach.db";

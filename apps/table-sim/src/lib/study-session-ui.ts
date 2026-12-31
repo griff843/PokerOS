@@ -17,7 +17,7 @@ export const DECISION_CONFIDENCE_OPTIONS: ConfidenceOption[] = [
   { value: "certain", label: "Certain" },
 ];
 
-const AGGRESSIVE_ACTIONS = new Set(["BET", "RAISE", "OPEN", "3BET", "4BET"]);
+const AGGRESSIVE_ACTIONS = new Set(["BET", "BET_BIG", "RAISE", "RAISE_BIG", "OPEN", "3BET", "4BET"]);
 const FORM_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
 
 export function actionNeedsSizing(action: string | null | undefined): boolean {

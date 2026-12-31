@@ -161,7 +161,7 @@ export function CoachingPanel({ attempt, onAdvance, onCaptureDiagnostic, isLast,
       <button
         type="button"
         onClick={onAdvance}
-        className="w-full rounded-[24px] bg-emerald-600 px-4 py-3.5 text-base font-semibold text-white shadow-[0_16px_44px_rgba(5,150,105,0.3)] transition hover:bg-emerald-500"
+        className="w-full rounded-[24px] bg-emerald-600 px-4 py-3.5 text-base font-semibold text-white shadow-[0_16px_44px_rgba(94,155,208,0.3)] transition hover:bg-emerald-500"
       >
         {isLast ? "View Summary" : "Next Drill"}
       </button>

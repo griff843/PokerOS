@@ -213,9 +213,9 @@ export function RealHandsReview() {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
-        <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+        <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-200/85">Real Hand Review</p>
@@ -244,7 +244,7 @@ export function RealHandsReview() {
           </div>
         </section>
 
-        <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+        <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Import Hand History</p>
@@ -376,7 +376,7 @@ export function RealHandsReview() {
         </section>
 
         <div className="grid gap-5 xl:grid-cols-[minmax(320px,0.8fr)_minmax(0,1.2fr)]">
-          <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+          <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Imported Hands</p>
@@ -409,7 +409,7 @@ export function RealHandsReview() {
             </div>
           </section>
 
-          <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+          <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coach-Led Review</p>
             {loading ? <p className="mt-4 text-sm text-slate-500">Preparing the selected hand.</p> : snapshot?.selectedHand ? (
               <div className="mt-4 space-y-4">

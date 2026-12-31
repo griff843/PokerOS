@@ -62,7 +62,9 @@ SQLite via `better-sqlite3` in WAL mode. `openDatabase()` creates `.local/coach.
 
 ### apps/table-sim - Web App
 
-Next.js 14 App Router. Auth is passcode + httpOnly cookie.
+Next.js 14 App Router. `/` opens the daily loop at `/app/today`. Login is off unless `COACH_APP_PASSCODE` is set. The database is created and filled from `content/` on first load.
+
+The daily loop lives in `packages/core/src/coach-loop.ts`, `mistake-memory.ts`, `concept-ratings.ts` and `drill-truth.ts`, with `src/lib/coach-server.ts` as the only server entry and `src/components/coach/` as the UI. It deals only drills that `assessDrillTruth` marks solver, checked or consensus. Never write `provenance.basis: "solver"` without a recorded run.
 
 Session state flows through React Context + useReducer:
 - `configuring`
@@ -184,6 +186,7 @@ Use this when authoring or rewriting drills so you do not keep re-deriving the s
 - Stage unreviewed Claude batches under:
   - `out/reports/gold-lane-reviews/pending/`
 - Do not write unreviewed batches into `content/drills`
+- Outside the bluff-catch lane, gate with `pnpm audit:truth <path> --gate`
 - Validate with:
   - `node scripts/validate-gold-lane.mjs --mode=batch <path>`
 - Review with:

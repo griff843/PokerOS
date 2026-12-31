@@ -65,22 +65,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 60% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Overbet 130% pot"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "turn_overbet_ip"
@@ -89,9 +89,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "required_tags": [
           "turn_overbet_ip"
@@ -99,24 +99,14 @@
         "explanation": "Competent regs understand this runout. Medium sizing (60-75% pot) extracts more total value — overbetting forces folds from medium pairs that would otherwise call two streets."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "required_tags": [
           "turn_overbet_ip"
         ],
         "explanation": "Passive recs check-call Kx, Ax-worse, even 88 on this board. Overbet — they don't adjust for sizing. Extract as much as possible while they're sticky."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "turn_overbet_ip"
-        ],
-        "explanation": "Nits still have some Ax and Kx in their BB defending range. Overbet to fold out marginal pairs and build value from the Kx they won't fold."
       }
     },
     "tags": [
@@ -203,22 +193,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Overbet 120% pot"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "turn_overbet_ip",
@@ -228,9 +218,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "required_tags": [
           "turn_overbet_ip"
@@ -238,25 +228,15 @@
         "explanation": "Regs may call down with K9/K4 two pair that beats us. Standard sizing preserves better implied odds when flush hits — overbet forces folds but also gets called by good hands more."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "required_tags": [
           "turn_overbet_ip",
           "equity_denial"
         ],
         "explanation": "Pool B calls with Kx, 9x regardless of sizing. Overbet builds a bigger pot for flush hits and denies cheap river equity."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "turn_overbet_ip"
-        ],
-        "explanation": "Nit folds medium pairs to overbet. Build the pot for river flush value — they won't hero call with Kx."
       }
     },
     "tags": [
@@ -350,22 +330,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 55% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Overbet 130% pot"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [
-        "FOLD"
+        "CHECK"
       ],
       "required_tags": [
         "turn_overbet_ip",
@@ -375,9 +355,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "required_tags": [
           "turn_overbet_ip"
@@ -385,24 +365,14 @@
         "explanation": "Competent BB players have ATs, QJs, T9s in their KJ5 flop-calling range. Q completes straights — check back to control pot and avoid bloating against improved ranges."
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "required_tags": [
           "turn_overbet_ip"
         ],
         "explanation": "Pool B stacks off with Kx and JJ/QQ on this board. Medium bet for value — but do NOT overbet; they'll call off with dominated hands that can still have equity."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "turn_overbet_ip"
-        ],
-        "explanation": "Nits with flush draw or Qx now have you beat or are drawing to nut straight. Check back — protect your stack."
       }
     },
     "tags": [
@@ -532,14 +502,6 @@
           "bluff_catch_live"
         ],
         "explanation": "Aggro recs overbet with AK, semi-bluffs, even worse Kx. TPTK is a clear call — let them bluff into you."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "turn_overbet_faced"
-        ],
-        "explanation": "Nit turn overbets signal sets or two pair. Fold TPTK — their range for this action is almost always ahead of KQ."
       }
     },
     "tags": [
@@ -670,14 +632,6 @@
           "turn_overbet_faced"
         ],
         "explanation": "Even Pool B aggro rec overbets have enough Kx/Jx to make calling 88 a losing proposition. You have at most 5 outs — bad price to call 130% pot."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "turn_overbet_faced"
-        ],
-        "explanation": "Nit overbet = top of their range. Fold immediately."
       }
     },
     "tags": [
@@ -809,14 +763,6 @@
           "bluff_catch_live"
         ],
         "explanation": "Pool B aggro recs float flops with flush draws and overbet turns. KJ two pair crushes their bluff range — call and let them hang themselves."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "turn_overbet_faced"
-        ],
-        "explanation": "Nit called a flop lead and now overbets turn — they have a flush, set, or KK/JJ. Fold KJ two pair."
       }
     },
     "tags": [
@@ -934,16 +880,6 @@
           "merge_vs_passive"
         ],
         "explanation": "Pool B small donks are capped to weak Ax, pair+draw hands. Raise to 3x — fold out 7x and weak pairs, build pot vs worse Ax that can't fold."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "donk_small"
-        ],
-        "explanation": "Nit small donks tend to be value-oriented but capped. Raise — they fold weaker hands and continue only with two pair or better, which you still beat with AK."
       }
     },
     "tags": [
@@ -1053,16 +989,6 @@
           "donk_small"
         ],
         "explanation": "Pool B donks often probe with Jx and 7x. 88 floats and realizes equity turn — raising creates awkward spots vs their top pair holdings."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "donk_small"
-        ],
-        "explanation": "Nit small donks on J73 tend to have value — Jx or better. 88 is marginal; a fold is defensible if villain is very tight, but a call is standard."
       }
     },
     "tags": [
@@ -1172,14 +1098,6 @@
           "donk_small"
         ],
         "explanation": "Passive recs donk AKJ with AQ, KJ, AT — all of which crush 65s. Fold and move on."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "donk_small"
-        ],
-        "explanation": "Nit donk on AKJ = Ax/Kx/Jx strength. Clean fold."
       }
     },
     "tags": [
@@ -1292,14 +1210,6 @@
           "donk_large"
         ],
         "explanation": "Aggro recs large-donk wider and may have Kx or a draw. Calling JJ is marginal — even vs a wide polar range, JJ has only about 30% equity vs a reasonable donk range on KQ9. Fold is correct."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "donk_large"
-        ],
-        "explanation": "Nit large donk = two pair or better. Fold immediately."
       }
     },
     "tags": [
@@ -1415,16 +1325,6 @@
           "donk_large"
         ],
         "explanation": "Aggro recs who large-donk are committed to the pot mentally. Raise and build — they'll often call off with K9 two pair or 99."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "donk_large"
-        ],
-        "explanation": "Nit large donk = strong two pair or set. You're ahead of some, tied or winning vs 99/22 (KK beats them). Raise and protect vs a backdoor flush completing."
       }
     },
     "tags": [
@@ -1539,14 +1439,6 @@
           "donk_large"
         ],
         "explanation": "Pool B donks value: AK, A5, K5, AA/KK/55. Against this range, QJs has 35-40% equity and nut outs. Call and bust them when you hit."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "donk_large"
-        ],
-        "explanation": "Nit donk = strong hand. Call for implied odds — they'll pay off when your flush hits."
       }
     },
     "tags": [
@@ -1662,22 +1554,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back (give up)"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 80% pot (value)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "cr_river_follow_through"
@@ -1686,9 +1578,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "required_tags": [
           "cr_river_follow_through"
@@ -1696,24 +1588,14 @@
         "explanation": "Competent regs who call large turn CRs sometimes have 33, A3, or AA. Medium sizing (50%) extracts from all paying hands without over-sizing vs a capped range."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "required_tags": [
           "cr_river_follow_through"
         ],
         "explanation": "Pool B called the turn CR with Ax or even worse. Bet large — they'll call 80% with top pair. Extract maximum."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "cr_river_follow_through"
-        ],
-        "explanation": "Nit called the turn CR — they have something real. Bet 80% to extract max from their strong-but-not-nut holding."
       }
     },
     "tags": [
@@ -1829,22 +1711,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back (give up)"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet Small (30% pot)"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet Large (75% pot bluff)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "FOLD"
+        "CHECK"
       ],
       "required_tags": [
         "cr_river_follow_through",
@@ -1854,9 +1736,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "required_tags": [
           "cr_river_follow_through"
@@ -1864,20 +1746,12 @@
         "explanation": "Competent regs call turn CRs with some KJ/KT but can fold river to continued aggression. Bluff the river — your semi-bluff turn CR range naturally contains flush draws that missed."
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "required_tags": [
           "cr_river_follow_through"
         ],
         "explanation": "Pool B passive recs call down with KJ/KT regardless. No fold equity — check it back and accept the loss. River bluffs against callers are -EV."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "cr_river_follow_through"
-        ],
-        "explanation": "Nits can fold KJ/KT on a missed draw line. Bluff the river — they respect your turn CR story."
       }
     },
     "tags": [
@@ -1993,20 +1867,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check Back (give up)"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet Small (25% pot)"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet Large (75% pot bluff)"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "cr_river_follow_through"
@@ -2015,9 +1889,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "required_tags": [
           "cr_river_follow_through"
@@ -2025,22 +1899,12 @@
         "explanation": "Vs a competent reg, a missed straight draw CR can bluff-fire the river — QJ/QT can fold. But baseline Pool B: give up."
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "required_tags": [
           "cr_river_follow_through"
         ],
         "explanation": "Pool B called the turn CR — they have Qx/Jx/sets that won't fold. No fold equity. Check back and show the hand."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "RAISE"
-        ],
-        "required_tags": [
-          "cr_river_follow_through"
-        ],
-        "explanation": "Nit called the turn CR — they have it. Shut down."
       }
     },
     "tags": [
@@ -2185,14 +2049,6 @@
           "overbluff_punish"
         ],
         "explanation": "Aggro recs fire river overbets with missed draws and air at high frequency. TT beats all of it. Call."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit river overbet = strong value. Fold TT immediately."
       }
     },
     "tags": [
@@ -2337,14 +2193,6 @@
           "overbluff_punish"
         ],
         "explanation": "Pool B fires river with Jx, 77, and draws. QQ is ahead of most of that — call."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit checked back turn and fires river — slowplayed Kx or hit the Jack. Fold QQ."
       }
     },
     "tags": [
@@ -2491,14 +2339,6 @@
           "overbluff_punish"
         ],
         "explanation": "Even vs Pool B aggro recs, this board has too many straights and Kx. Fold — you need at least a pair to bluff-catch here."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit overbet on a straight board = they have it. Fold."
       }
     },
     "tags": [
@@ -2646,14 +2486,6 @@
           "underfold_exploit"
         ],
         "explanation": "Passive stations NEVER river check-raise as a bluff. When they raise, they have it. Fold KJ two pair without hesitation."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit river raise after calling two streets = nuts. Fold instantly."
       }
     },
     "tags": [
@@ -2798,14 +2630,6 @@
           "underfold_exploit"
         ],
         "explanation": "Passive recs check back turn and fire river with strong hands. K on river improved many of their holdings. Fold middle pair."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit river bet after checking turn = improved value. Fold middle pair."
       }
     },
     "tags": [
@@ -2950,14 +2774,6 @@
           "underfold_exploit"
         ],
         "explanation": "Pool B passive BTN checked turn and bets river with Ax they hit. Third pair can't beat their river range. Fold."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "bluff_catch_live"
-        ],
-        "explanation": "Nit checked turn and fired river after an ace — they have an ace. Fold."
       }
     },
     "tags": [
@@ -3052,14 +2868,6 @@
           "blind_live_mistake"
         ],
         "explanation": "Pool B BTN plays too many hands postflop but still wins IP. Fold 85s from SB — completing marginal hands OOP bleeds money over time."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "blind_live_mistake"
-        ],
-        "explanation": "Nit BTN opening range dominates 85s. Fold."
       }
     },
     "tags": [
@@ -3158,17 +2966,6 @@
           "preflop_3bet"
         ],
         "explanation": "Pool B BTN rarely 4-bets. Size to $50 — they call with wide ranges that AQo dominates, and you play HU OOP with initiative and a strong hand."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "FOLD"
-        ],
-        "required_tags": [
-          "blind_live_mistake",
-          "preflop_3bet"
-        ],
-        "explanation": "Nit BTN 4-bets only with QQ+/AK. 3-bet AQo, fold to a 4-bet."
       }
     },
     "tags": [
@@ -3274,14 +3071,6 @@
           "multiway_context"
         ],
         "explanation": "Pool B will pay off sets — but completing 55 OOP in a 3-way pot still loses money in aggregate. Fold the marginal complete."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "blind_live_mistake"
-        ],
-        "explanation": "Nit opener and flatter have tight ranges. Fold 55 from SB."
       }
     },
     "tags": [
@@ -3386,16 +3175,6 @@
           "bb_defend_live"
         ],
         "explanation": "Pool B BTN opens wide, SB completes loose — you're in a multiway pot with decent equity. Call and see a flop with K7s."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "bb_defend_live"
-        ],
-        "explanation": "Nit BTN and tight SB = tight ranges that can dominate K7s. Fold is defensible vs very tight pools."
       }
     },
     "tags": [
@@ -3494,14 +3273,6 @@
           "bb_defend_live"
         ],
         "explanation": "Pool B UTG opens slightly looser but A6o still faces domination problems. Fold — positional disadvantage and range disadvantage combine to make this a losing call."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "blind_live_mistake"
-        ],
-        "explanation": "Nit UTG = only premiums. Fold A6o immediately."
       }
     },
     "tags": [
@@ -3606,17 +3377,6 @@
           "bb_defend_live"
         ],
         "explanation": "Pool B BTN calls squeezes too wide. Size to $65 and play vs both or take it down pre. Either way, don't flat AK OOP."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "blind_live_mistake",
-          "squeeze_live"
-        ],
-        "explanation": "Nit CO and BTN — squeeze $65 and fold both out. Calling multiway OOP with AK is a mistake."
       }
     },
     "tags": [
@@ -3729,14 +3489,6 @@
           "limp_reraise"
         ],
         "explanation": "Pool B passive rec limp-reraise = AA or KK, period. Fold TT immediately."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "limp_reraise"
-        ],
-        "explanation": "Nit limp-reraise = always AA/KK. Fold and don't look back."
       }
     },
     "tags": [
@@ -3858,14 +3610,6 @@
           "limp_reraise"
         ],
         "explanation": "Passive Pool B SB limp-reraises exclusively with AA/KK. AJo is dominated by both. Fold."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "limp_reraise"
-        ],
-        "explanation": "Nit limp-reraise = premium. Fold AJo."
       }
     },
     "tags": [
@@ -3974,16 +3718,6 @@
           "preflop_3bet"
         ],
         "explanation": "Pool B BTN/CO loves to iso limper pots. Limp-reraise is perfect — they'll iso wide and call off with AK/QQ-JJ vs your $90 reraise."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [
-          "RAISE"
-        ],
-        "required_tags": [
-          "limp_reraise"
-        ],
-        "explanation": "Nit BTN/CO won't iso limpers. Raise directly to $15 to build a pot — limp-reraise won't activate vs a passive table."
       }
     },
     "tags": [

@@ -16,7 +16,7 @@ import {
   type ImportedHand,
   type ImportedHandSource,
 } from "@poker-coach/core/browser";
-import { resolveDbPath } from "./local-study-data";
+import { ensureStudyDatabase } from "./local-study-data";
 
 export interface PersistedHandImportSummary {
   importId: string;
@@ -64,7 +64,7 @@ export const ManualLiveHandInputSchema = z.object({
 export type ManualLiveHandInput = z.infer<typeof ManualLiveHandInputSchema>;
 
 function resolveWritableDbPath(): string {
-  return resolveDbPath() ?? ".local/coach.db";
+  return ensureStudyDatabase();
 }
 
 export function hydrateImportedHandRow(row: {

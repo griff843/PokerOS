@@ -1,0 +1,17 @@
+{
+  "node_id": "river_value_01",
+  "name": "River Value or Check",
+  "version": "1.0.0",
+  "context": {
+    "player_count_flop": 2,
+    "position": "IP",
+    "street": "river",
+    "pot_type": "SRP"
+  },
+  "triggers": [
+    "river_thin_value"
+  ],
+  "defaults": {
+    "population_toggle": "B"
+  }
+}

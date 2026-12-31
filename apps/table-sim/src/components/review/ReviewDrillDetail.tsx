@@ -240,7 +240,7 @@ function CoachModeSelector({
               onClick={() => onSelect(option.mode)}
               className={`rounded-xl border px-3 py-3 text-left transition-all ${
                 active
-                  ? "border-emerald-500/40 bg-emerald-500/12 shadow-[0_12px_30px_rgba(16,185,129,0.12)]"
+                  ? "border-emerald-500/40 bg-emerald-500/12 shadow-[0_12px_30px_rgba(94,155,208,0.12)]"
                   : "border-transparent bg-gray-800/70 hover:border-gray-700 hover:bg-gray-800"
               }`}
             >

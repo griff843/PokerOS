@@ -1,0 +1,18 @@
+{
+  "node_id": "river_pressure_01",
+  "name": "River Bluff or Give Up",
+  "version": "1.0.0",
+  "context": {
+    "player_count_flop": 2,
+    "position": "IP",
+    "street": "river",
+    "pot_type": "SRP"
+  },
+  "triggers": [
+    "blocker_effect",
+    "overbet_opportunity"
+  ],
+  "defaults": {
+    "population_toggle": "B"
+  }
+}

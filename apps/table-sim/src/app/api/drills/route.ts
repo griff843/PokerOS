@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { isPlayable } from "../../../../../../packages/core/src/drill-truth";
 import { readCanonicalDrillsFromDirectory } from "../../../../../../packages/core/src/drills";
 
 function resolveDrillsDir(): string {
@@ -15,7 +16,7 @@ function resolveDrillsDir(): string {
 
 export async function GET() {
   try {
-    const drills = readCanonicalDrillsFromDirectory(resolveDrillsDir());
+    const drills = readCanonicalDrillsFromDirectory(resolveDrillsDir()).filter(isPlayable);
     return NextResponse.json(drills);
   } catch (error) {
     console.error("Failed to load canonical drills:", error);

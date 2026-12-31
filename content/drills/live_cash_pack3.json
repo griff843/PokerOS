@@ -80,14 +80,6 @@
           "squeeze_live"
         ],
         "explanation": "Pool B passives rarely 4-bet. Size up to 18x to isolate UTG; CO almost always folds."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "squeeze_live"
-        ],
-        "explanation": "Pool C nits fold both seats most of the time — high fold equity makes this a slam-dunk squeeze."
       }
     },
     "tags": [
@@ -191,16 +183,6 @@
           "squeeze_live"
         ],
         "explanation": "Pool B passives rarely raise back. Call to set-mine multiway — you're getting implied odds against two calling stations."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "squeeze_live"
-        ],
-        "explanation": "Pool C nit flatters usually have strong hands. Set-mining odds are marginal OOP vs two tight players."
       }
     },
     "tags": [
@@ -302,16 +284,6 @@
           "squeeze_live"
         ],
         "explanation": "Pool B BTN flatter and HJ opener both likely fold to a squeeze or call one at a time. KQo dominates their calling range."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "FOLD"
-        ],
-        "required_tags": [
-          "squeeze_live"
-        ],
-        "explanation": "Pool C HJ openers have tight ranges; KQo could be dominated. Squeezing is still correct but folding is not terrible vs an obvious nit."
       }
     },
     "tags": [
@@ -420,15 +392,6 @@
           "preflop_3bet"
         ],
         "explanation": "Pool B CO 3-bet range is very tight (QQ+/AK). AQo is dominated often enough that folding is fine. 4-betting is a reasonable bluff but marginal."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "cold_call_live",
-          "preflop_3bet"
-        ],
-        "explanation": "Pool C nit CO 3-bet = QQ+/AK almost always. Fold AQo — you're crushed by their range."
       }
     },
     "tags": [
@@ -453,14 +416,14 @@
     "drill_id": "lc3_sq02_02",
     "node_id": "squeeze_02",
     "version": "1.0.0",
-    "title": "T9s CO — Overcall Multiway for Implied Odds",
-    "prompt": "$2/$5 live. HJ opens $15, BTN calls, SB calls. You're CO with T♦9♦ (120bb). Call or fold?",
+    "title": "T9s BTN — Overcall Multiway for Implied Odds",
+    "prompt": "$2/$5 live. HJ opens $15, CO calls. You're BTN with T♦9♦ (120bb). Call or fold?",
     "scenario": {
       "game": "NLHE Cash",
       "street": "preflop",
       "pot_type": "SRP",
-      "players_to_flop": 4,
-      "hero_position": "CO",
+      "players_to_flop": 3,
+      "hero_position": "BTN",
       "villain_position": "HJ",
       "hero_hand": [
         "Td",
@@ -476,13 +439,7 @@
         },
         {
           "street": "preflop",
-          "player": "BTN",
-          "action": "call",
-          "size_bb": 3
-        },
-        {
-          "street": "preflop",
-          "player": "SB",
+          "player": "CO",
           "action": "call",
           "size_bb": 3
         }
@@ -517,7 +474,7 @@
         "cold_call_live",
         "multiway_context"
       ],
-      "explanation": "T9s overcalls profitably here with deep stacks and 3 others in the pot. Implied odds with a nut-making hand multiway are excellent — call and flop a monster."
+      "explanation": "T9s overcalls profitably here with deep stacks and 2 others in the pot. Implied odds with a nut-making hand multiway are excellent — call and flop a monster."
     },
     "answer_by_pool": {
       "A": {
@@ -537,16 +494,6 @@
           "cold_call_live"
         ],
         "explanation": "Pool B over-callers build fat multiway pots and pay off draws. T9s thrives in this environment."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "cold_call_live"
-        ],
-        "explanation": "Pool C players play their hands more honestly; implied odds are reduced. T9s is marginal to call here."
       }
     },
     "tags": [
@@ -651,17 +598,6 @@
           "preflop_3bet"
         ],
         "explanation": "Pool B passive HJ 3-bet = QQ+/AK. Call TT IP and set-mine; fold to a 4-bet."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "cold_call_live",
-          "preflop_3bet"
-        ],
-        "explanation": "Pool C nit HJ 3-bet = QQ+ very often. TT faces over 50% domination; folding is defensible."
       }
     },
     "tags": [
@@ -742,20 +678,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk overbet bluff (65%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (give free card)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Lead / Probe (40-50% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "probe_discipline",
@@ -765,9 +701,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK"
         ],
         "required_tags": [
           "probe_discipline"
@@ -775,20 +711,12 @@
         "explanation": "Pool A BTN may have slowplayed a set; check-calling is acceptable but leading with equity is preferred."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
         ],
         "explanation": "Pool B BTN checked back = weak. Probe confidently; they will fold air and call dominated hands."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline"
-        ],
-        "explanation": "Pool C nits check back weak top pairs and second pairs on dry flops. Probe to charge them or take it down."
       }
     },
     "tags": [
@@ -870,20 +798,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk bluff large (65%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (give free card)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Lead / Probe (40-50% pot)"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "probe_discipline"
@@ -892,7 +820,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "CHECK",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
@@ -900,20 +828,12 @@
         "explanation": "Pool A BTN range is full of Ax hands. Probing 65o into Ax is a bad bluff with no fold equity or equity when called."
       },
       "B": {
-        "correct": "CALL",
+        "correct": "CHECK",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
         ],
         "explanation": "Pool B passives love to trap with top pair on ace-high boards. Don't probe 65o into a disguised strong range."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline"
-        ],
-        "explanation": "Pool C nits slow-play Ax frequently on ace-high boards. Zero fold equity for a probe here."
       }
     },
     "tags": [
@@ -995,20 +915,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk overbet (65%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (give free card)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Lead / Probe (35-45% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "probe_discipline",
@@ -1018,9 +938,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK"
         ],
         "required_tags": [
           "probe_discipline"
@@ -1028,20 +948,12 @@
         "explanation": "Pool A can trap with KQ+; A8o probe is solid but may need to give up on aggressive turns. Lead and fold to raise."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
         ],
         "explanation": "Pool B BTN checked back K74 with nothing or weak Kx. A8o beats everything they checked back except strong Kx."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline"
-        ],
-        "explanation": "Pool C checks back medium pairs and weak Kx. Probe confidently — A8o is the top of your range here."
       }
     },
     "tags": [
@@ -1123,20 +1035,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk overbet (75%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (give free river)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Semi-bluff Lead (40-50% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "probe_discipline",
@@ -1147,9 +1059,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK"
         ],
         "required_tags": [
           "probe_discipline",
@@ -1158,22 +1070,13 @@
         "explanation": "Pool A BTN may check back strong hands; calling is fine but semi-bluff probe maximizes EV with a drawing hand."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "probe_discipline",
           "probe_bet_turn"
         ],
         "explanation": "Pool B BTN's check-back range is weak; they fold too much to probes. Semi-bluff with OESD for max EV."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline",
-          "probe_bet_turn"
-        ],
-        "explanation": "Pool C nit BTN checked back = second pair or lower. Probe confidently with your draw."
       }
     },
     "tags": [
@@ -1255,20 +1158,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk overbet (65%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (passive)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Probe (35-50% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "probe_discipline",
@@ -1278,9 +1181,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK"
         ],
         "required_tags": [
           "probe_discipline"
@@ -1288,20 +1191,12 @@
         "explanation": "Pool A BTN may have slowplayed TT-88; KQo probe is still positive EV but check-calling is defensible against a trappy pool."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
         ],
         "explanation": "Pool B BTN checked back = weak pair or air. KQo probe is profitable — they fold pair hands on brick turns regularly."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline"
-        ],
-        "explanation": "Pool C nit BTN checked back = usually second pair or weaker. Probe to take it down with KQo's equity."
       }
     },
     "tags": [
@@ -1383,20 +1278,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "BET_BIG",
         "label": "Donk overbet (65%+ pot)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK",
         "label": "Check (induce bluff)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Probe / Lead (40% pot)"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "probe_discipline"
@@ -1405,9 +1300,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "CHECK",
         "accepted": [
-          "RAISE"
+          "BET"
         ],
         "required_tags": [
           "probe_discipline"
@@ -1415,20 +1310,12 @@
         "explanation": "Pool A BTN may have backdoor draws that bet on rivers. Check to induce or check-raise if they show aggression."
       },
       "B": {
-        "correct": "CALL",
+        "correct": "CHECK",
         "accepted": [],
         "required_tags": [
           "probe_discipline"
         ],
         "explanation": "Pool B passives give up on the river when OOP hero leads. Check and let them bluff with their whole range."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "probe_discipline"
-        ],
-        "explanation": "Pool C nits check-fold most rivers but will occasionally bet-fold. Checking is clearly best."
       }
     },
     "tags": [
@@ -1454,7 +1341,7 @@
     "drill_id": "lc3_cr01_01",
     "node_id": "cr_01",
     "version": "1.0.0",
-    "title": "BB 76s — Check-Raise Second Pair + Flush Draw on K72",
+    "title": "BB 76s — Check-Raise Second Pair + Backdoor Flush Draw on K72",
     "prompt": "$2/$5 live. BTN opens, you call BB with 7♠6♠. Flop K♥7♦2♠ — you check, BTN bets 33% pot. Check-raise, call, or fold?",
     "scenario": {
       "game": "NLHE Cash",
@@ -1556,14 +1443,6 @@
           "equity_denial"
         ],
         "explanation": "Pool B passives over-fold to check-raises vs strong-looking lines. CR here to charge their Kx draws and take down the pot often."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "check_raise_live"
-        ],
-        "explanation": "Pool C nits bet small with strong hands on this board. Call with your pair and draw — CR risks being jammed on."
       }
     },
     "tags": [
@@ -1687,16 +1566,6 @@
           "equity_denial"
         ],
         "explanation": "Pool B CO bets J87 wide. JTs dominates their c-bet range. CR and make them pay for gut-shots and lower pair combos."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "check_raise_live"
-        ],
-        "explanation": "Pool C nits bet J87 with two pair+ often. Call is fine; CR risks running into QT or 96 sets and two pairs."
       }
     },
     "tags": [
@@ -1818,14 +1687,6 @@
           "check_raise_live"
         ],
         "explanation": "Pool B passives fold everything but Ax to a CR on this dry board. Call and milk value over 3 streets."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "check_raise_live"
-        ],
-        "explanation": "Pool C nit small bets A93 with strong Ax. Call to see if they barrel, fold river if they go big."
       }
     },
     "tags": [
@@ -1965,16 +1826,6 @@
           "equity_denial"
         ],
         "explanation": "Pool B BTN double-barrels wide vs passive players. CR with two pair + OESD for max value and protection."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [
-          "RAISE"
-        ],
-        "required_tags": [
-          "check_raise_live"
-        ],
-        "explanation": "Pool C nit double-barrel = strong hand (TT, 77, 88, 98). Calling is safer; CR risks stacking into top set."
       }
     },
     "tags": [
@@ -2113,17 +1964,6 @@
           "turn_overbet_faced"
         ],
         "explanation": "Pool B passive overbet = value heavy (AA/QQ/KT/AQ). Call down AKo and reassess river; folding top pair is too exploitable."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "required_tags": [
-          "check_raise_live",
-          "turn_overbet_faced"
-        ],
-        "explanation": "Pool C nit overbet = two pair+ almost always. Folding AKo is defensible; calling is slightly better given equity."
       }
     },
     "tags": [
@@ -2263,16 +2103,6 @@
           "check_raise_live"
         ],
         "explanation": "Pool B passives stick around with Kx and pairs. CR to build the pot — they'll call off with dominated Kings."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [
-          "RAISE"
-        ],
-        "required_tags": [
-          "check_raise_live"
-        ],
-        "explanation": "Pool C nits may not have enough of a continuing range after a turn CR on paired board. Call and extract on river."
       }
     },
     "tags": [
@@ -2433,14 +2263,6 @@
           "river_bet_fold"
         ],
         "explanation": "Pool B passive players almost never check-raise rivers without the nuts. 99 is a snap fold."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold"
-        ],
-        "explanation": "Pool C nit river CR = monster. Fold 99 immediately."
       }
     },
     "tags": [
@@ -2584,14 +2406,6 @@
           "river_bet_fold"
         ],
         "explanation": "Pool B small donk = second pair or thin Ax value. Call and win frequently."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold"
-        ],
-        "explanation": "Pool C small donk = either slowplayed set or thin value pair. Call and let the showdown decide."
       }
     },
     "tags": [
@@ -2751,14 +2565,6 @@
           "river_bet_fold"
         ],
         "explanation": "Pool B passive river raise = sets, two pair, straights. Fold KJ immediately."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold"
-        ],
-        "explanation": "Pool C nit river raise = the nuts. Fold KJ without hesitation."
       }
     },
     "tags": [
@@ -2921,15 +2727,6 @@
           "scare_river_ace"
         ],
         "explanation": "Pool B never check-raise-bluffs rivers after calling down 2 streets. Fold QT immediately."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold",
-          "scare_river_ace"
-        ],
-        "explanation": "Pool C nit river CR = straight or better. QT is a snap fold."
       }
     },
     "tags": [
@@ -3090,14 +2887,6 @@
           "river_bet_fold"
         ],
         "explanation": "Pool B passive player called two streets and raised the flush card. They have the flush."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold"
-        ],
-        "explanation": "Pool C nit raise on flush-completing river = the flush or better. Fold immediately."
       }
     },
     "tags": [
@@ -3247,14 +3036,6 @@
           "river_bet_fold"
         ],
         "explanation": "Pool B passive donk-lead on paired river = full house exclusively. Fold the straight instantly."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "river_bet_fold"
-        ],
-        "explanation": "Pool C nit lead on paired board = full house. The straight is drawing dead."
       }
     },
     "tags": [
@@ -3363,20 +3144,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check (protect vs bluff-raises)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK_ALT",
         "label": "Check-back (pot control)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Bet for value (50-65% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "passive_station_exploit",
@@ -3387,9 +3168,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK_ALT"
         ],
         "required_tags": [
           "river_thin_value"
@@ -3397,22 +3178,13 @@
         "explanation": "Pool A checks back vs stronger defensive ranges; betting is still correct with TPTK but pot control is valid."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "passive_station_exploit",
           "river_thin_value"
         ],
         "explanation": "Pool B never raises without the nuts. Bet 3 streets and collect maximum value. Do not check back AK."
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "required_tags": [
-          "passive_station_exploit",
-          "river_thin_value"
-        ],
-        "explanation": "Pool C nit callers have strong hands when they call twice. Bet river to extract value from their slow-plays."
       }
     },
     "tags": [
@@ -3521,20 +3293,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check (give up)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK_ALT",
         "label": "Check-back (pot control)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Bet thin value (30-40% pot)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "passive_station_exploit",
@@ -3544,9 +3316,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "CHECK_ALT",
         "accepted": [
-          "RAISE"
+          "BET"
         ],
         "required_tags": [
           "river_thin_value"
@@ -3554,21 +3326,13 @@
         "explanation": "Pool A calls with Jx but also check-raises K9 with KQ. Checking back is safer vs competent defenders."
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [],
         "required_tags": [
           "passive_station_exploit",
           "river_thin_value"
         ],
         "explanation": "Pool B station calls K9 with Jack-pair, 5-pair, any K-kicker-worse. Thin bet and collect."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "passive_station_exploit"
-        ],
-        "explanation": "Pool C called twice = they have it (KJ+). Check back K9 — you're behind their range when they call twice."
       }
     },
     "tags": [
@@ -3713,14 +3477,6 @@
           "passive_station_exploit"
         ],
         "explanation": "Pool B station called twice = they have a hand. Zero fold equity on the river. Check back immediately."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "passive_station_exploit"
-        ],
-        "explanation": "Pool C nit called twice = they have it. No bluff is profitable here."
       }
     },
     "tags": [
@@ -3875,14 +3631,6 @@
           "overbluff_punish"
         ],
         "explanation": "Pool B passive BTN 3-barrels = value. Fold Q8 vs a passive player who never bluffs this line."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "overbluff_punish"
-        ],
-        "explanation": "Pool C nit 3-barrel = strong. Fold Q8 without hesitation."
       }
     },
     "tags": [
@@ -3996,20 +3744,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check-back (induce)"
       },
       {
-        "key": "CALL",
+        "key": "CHECK_ALT",
         "label": "Check-back (pot control)"
       },
       {
-        "key": "RAISE",
+        "key": "BET",
         "label": "Bet for value (50-65%)"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "aggro_rec_exploit",
@@ -4019,9 +3767,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET",
         "accepted": [
-          "CALL"
+          "CHECK_ALT"
         ],
         "required_tags": [
           "river_thin_value"
@@ -4029,22 +3777,14 @@
         "explanation": "Pool A checks back to control pot or trap. KQ value bet is solid but check-back is acceptable."
       },
       "B": {
-        "correct": "CALL",
+        "correct": "CHECK_ALT",
         "accepted": [
-          "RAISE"
+          "BET"
         ],
         "required_tags": [
           "river_thin_value"
         ],
         "explanation": "Pool B check = gave up or trap. KQ is thin value bet; checking is fine if villain may CR."
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "required_tags": [
-          "river_thin_value"
-        ],
-        "explanation": "Pool C 2-barrel then check = trap with strong hand. Check-back KQ to avoid a raise."
       }
     },
     "tags": [
@@ -4191,14 +3931,6 @@
           "overbluff_punish"
         ],
         "explanation": "Pool B passive x-turn then overbet = JT (straight) or AA/KK. Fold AJ — this is a monster from a passive player."
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "required_tags": [
-          "overbluff_punish"
-        ],
-        "explanation": "Pool C nit x-turn then overbet = nuts. Fold AJ without hesitation."
       }
     },
     "tags": [

@@ -27,7 +27,7 @@ export function ConfidenceSelector({ value, onChange }: ConfidenceSelectorProps)
               onClick={() => onChange(option.value)}
               className={`flex-1 rounded-2xl px-3 py-2.5 text-xs font-semibold transition ${
                 selected
-                  ? "bg-emerald-500/16 text-emerald-100 shadow-[inset_0_0_0_1px_rgba(52,211,153,0.38)]"
+                  ? "bg-emerald-500/16 text-emerald-100 shadow-[inset_0_0_0_1px_rgba(94,155,208,0.38)]"
                   : "text-gray-400 hover:text-gray-200"
               }`}
             >

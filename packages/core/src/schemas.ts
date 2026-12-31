@@ -260,6 +260,18 @@ export const RangeSupportSchema = z.object({
 });
 export type RangeSupport = z.infer<typeof RangeSupportSchema>;
 
+/**
+ * What happens to one hero bet, by hand. Lets the bet be checked against
+ * checking with arithmetic instead of opinion. Hero is last to act.
+ */
+export const BetModelSchema = z.object({
+  bet_pct_pot: z.number().positive(),
+  /** Hands that call or raise. Raises go here because hero loses the bet either way. */
+  calls: z.array(RangeBucketSchema).min(1),
+  folds: z.array(RangeBucketSchema).min(1),
+});
+export type BetModel = z.infer<typeof BetModelSchema>;
+
 export const DiagnosticErrorTypeSchema = z.enum([
   "line_misunderstanding",
   "threshold_error",
@@ -306,6 +318,7 @@ export const CoachingContextSchema = z.object({
   range_context: z.string().optional(),
   range_notes: z.array(z.string().min(1)).optional(),
   range_support: RangeSupportSchema.optional(),
+  bet_model: BetModelSchema.optional(),
   what_changed_by_street: z.array(StreetChangeNoteSchema).optional(),
   difficulty_reason: z.string().optional(),
   why_preferred_line_works: z.string().optional(),
@@ -354,6 +367,11 @@ export const MetadataSchema = z.object({
   updated_at: z.string().datetime().optional(),
   source_hand_id: z.string().optional(),
   notes: z.array(z.string()).optional(),
+  /** Why the answer should be believed. "solver" requires a real, recorded run. */
+  provenance: z.object({
+    basis: z.enum(["solver", "consensus"]),
+    note: z.string().min(1),
+  }).optional(),
 });
 export type DrillMetadata = z.infer<typeof MetadataSchema>;
 

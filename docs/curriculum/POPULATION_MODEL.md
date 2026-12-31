@@ -39,12 +39,12 @@ Every drill, scoring decision, and coaching explanation should be informed by th
 |---|---|
 | Aggression | Low — prefers calling over raising |
 | Bluff frequency | Under-bluffs significantly |
-| Fold frequency | Over-folds to aggression, especially raises |
+| Fold frequency | Calls one bet too wide with any pair. Folds to raises and big later-street bets without a strong hand |
 | Sizing | Inconsistent — often min-bets or pot-bets |
 | Reads | Minimal — plays own cards, not your range |
 
 **Exploit adjustments vs Pool B**:
-- **Bluff more**: They over-fold, especially to raises and multi-street aggression
+- **Pick bluffs by street**: Do not bluff a pair off a small or first bet. Raises and large turn or river bets get folds from medium hands. Skip the bluff against anyone who has shown they call down
 - **Bluff-catch less**: Their bets (especially raises) are under-bluffed; believe them
 - **Value bet thinner**: They call with wide ranges of medium-strength hands
 - **Merge ranges**: Bet medium-strength hands for value that would check vs Pool A
@@ -52,6 +52,8 @@ Every drill, scoring decision, and coaching explanation should be informed by th
 - **Overbet for value**: They look at their hand, not the sizing
 
 ### Pool C — Aggressive Gambler
+
+Pool C is never the tight player. Older packs used it for nits, and those entries were removed.
 
 **Profile**: Action player who enjoys gambling. Over-represents bluffs, plays loose-aggressive. Found at all live stakes, especially late at night.
 

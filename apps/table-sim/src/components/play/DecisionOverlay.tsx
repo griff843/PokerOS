@@ -45,8 +45,8 @@ export function DecisionOverlay({
     const base = "w-full rounded-[24px] border px-4 py-3 text-left transition duration-150 ";
     if (isSelected) {
       if (action === "FOLD") return `${base} border-red-400/55 bg-red-500/14 text-red-50 shadow-[0_12px_32px_rgba(127,29,29,0.28)]`;
-      if (action === "CALL" || action === "CHECK") return `${base} border-sky-400/55 bg-sky-500/14 text-sky-50 shadow-[0_12px_32px_rgba(14,116,144,0.28)]`;
-      return `${base} border-emerald-400/55 bg-emerald-500/14 text-emerald-50 shadow-[0_12px_32px_rgba(6,95,70,0.28)]`;
+      if (action === "CALL" || action === "CHECK") return `${base} border-sky-400/55 bg-sky-500/14 text-sky-50 shadow-[0_12px_32px_rgba(94,155,208,0.28)]`;
+      return `${base} border-emerald-400/55 bg-emerald-500/14 text-emerald-50 shadow-[0_12px_32px_rgba(94,155,208,0.28)]`;
     }
     if (action === "FOLD") return `${base} border-red-950/70 bg-black/20 text-red-200 hover:border-red-700/60 hover:bg-red-950/30`;
     if (action === "CALL" || action === "CHECK") return `${base} border-sky-950/70 bg-black/20 text-sky-200 hover:border-sky-700/60 hover:bg-sky-950/30`;
@@ -129,7 +129,7 @@ export function DecisionOverlay({
       </div>
 
       <div className="mt-4 rounded-[24px] border border-white/8 bg-black/20 p-4">
-        <TagSelector selectedTags={selectedTags} onToggleTag={onToggleTag} />
+        <TagSelector drill={drill} selectedTags={selectedTags} onToggleTag={onToggleTag} />
       </div>
 
       <button
@@ -138,7 +138,7 @@ export function DecisionOverlay({
         disabled={!canSubmit}
         className={`mt-5 w-full rounded-[24px] px-4 py-3.5 text-base font-semibold transition ${
           canSubmit
-            ? "bg-emerald-600 text-white shadow-[0_16px_44px_rgba(5,150,105,0.3)] hover:bg-emerald-500"
+            ? "bg-emerald-600 text-white shadow-[0_16px_44px_rgba(94,155,208,0.3)] hover:bg-emerald-500"
             : "cursor-not-allowed bg-gray-950 text-gray-600"
         }`}
       >

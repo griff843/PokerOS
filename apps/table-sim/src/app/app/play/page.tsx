@@ -198,7 +198,7 @@ export default function PlayPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(20,83,45,0.16),rgba(2,6,23,1)_30%),linear-gradient(180deg,rgba(2,6,23,1),rgba(3,7,18,1))] px-4 py-5 sm:px-5">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.16),rgba(30,8,14,1)_30%),linear-gradient(180deg,rgba(30,8,14,1),rgba(30,8,14,1))] px-4 py-5 sm:px-5">
       <div className="mx-auto max-w-7xl space-y-5">
         <SessionRail
           drill={drill}

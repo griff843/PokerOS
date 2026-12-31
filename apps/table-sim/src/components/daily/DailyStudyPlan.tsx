@@ -86,7 +86,7 @@ export function DailyStudyPlan() {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-3xl space-y-6">
         <PageHeader loading={loading} bundle={bundle} />
 

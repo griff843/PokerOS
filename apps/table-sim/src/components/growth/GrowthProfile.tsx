@@ -44,7 +44,7 @@ export function GrowthProfile() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <ProfileHeader loading={loading} snapshot={snapshot} />
 
@@ -86,7 +86,7 @@ export function GrowthProfile() {
 
 function ProfileHeader({ loading, snapshot }: { loading: boolean; snapshot: GrowthProfileSnapshot | null }) {
   return (
-    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
       <div className="space-y-4">
         <div className="space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-200/85">Growth Profile</p>
@@ -110,7 +110,7 @@ function ProfileHeader({ loading, snapshot }: { loading: boolean; snapshot: Grow
 
 function ProgressSnapshotSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["progressSnapshot"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Progress Snapshot</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">A compact read on whether the recent profile is strengthening, flattening, or asking for reinforcement.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -126,7 +126,7 @@ function ProgressSnapshotSection({ loading, items }: { loading: boolean; items: 
 
 function CoachPerspectiveSection({ loading, coach }: { loading: boolean; coach: GrowthProfileSnapshot["coachPerspective"] | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coach Perspective</p>
       <div className="mt-4 space-y-4">
         <CoachPanel title="Encouraging truth" text={coach?.encouragingTruth ?? (loading ? "Reading what is actually holding up." : "Not enough history yet to call a durable strength.")} tone="good" />
@@ -139,7 +139,7 @@ function CoachPerspectiveSection({ loading, coach }: { loading: boolean; coach: 
 
 function StrengthsSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["strengths"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Strengths</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Where the current game is holding up best, based on real tracked concept performance.</p>
       <div className="mt-4 space-y-3">
@@ -157,7 +157,7 @@ function StrengthsSection({ loading, items }: { loading: boolean; items: GrowthP
 
 function WeakSpotsSection({ loading, items, onOpenWeaknesses }: { loading: boolean; items: GrowthProfileSnapshot["weakSpots"]; onOpenWeaknesses: () => void }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Weak Spots</p>
@@ -186,7 +186,7 @@ function WeakSpotsSection({ loading, items, onOpenWeaknesses }: { loading: boole
 
 function MovementSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["movement"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Progress Over Time</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">How the profile has been moving lately, using calm movement summaries instead of a chart wall.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -202,7 +202,7 @@ function MovementSection({ loading, items }: { loading: boolean; items: GrowthPr
 
 function PracticeIdentitySection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["practiceIdentity"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Consistency / Practice Identity</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Not just how you score, but what kind of training rhythm and follow-through the data says you are building.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -218,7 +218,7 @@ function PracticeIdentitySection({ loading, items }: { loading: boolean; items: 
 
 function InterventionSuccessSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["interventionSuccess"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Intervention Success</p>
       <div className="mt-4 space-y-3">
         {loading ? <p className="text-sm text-slate-500">Loading intervention outcomes.</p> : items.map((item) => <SignalBlock key={item.label + item.detail} {...item} />)}
@@ -229,7 +229,7 @@ function InterventionSuccessSection({ loading, items }: { loading: boolean; item
 
 function ConceptRecoverySection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["conceptRecovery"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Concept Recovery</p>
       <div className="mt-4 space-y-3">
         {loading ? <p className="text-sm text-slate-500">Loading recovery signals.</p> : items.length === 0 ? <p className="text-sm leading-6 text-slate-400">Recovered concepts will show up here once an intervention closes with improvement.</p> : items.map((item) => <SignalBlock key={item.label + item.detail} {...item} />)}
@@ -240,7 +240,7 @@ function ConceptRecoverySection({ loading, items }: { loading: boolean; items: G
 
 function RecurringLeaksSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["recurringLeaks"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Recurring Leaks</p>
       <div className="mt-4 space-y-3">
         {loading ? <p className="text-sm text-slate-500">Loading recurring leak signals.</p> : items.map((item) => <SignalBlock key={item.label + item.detail} {...item} />)}
@@ -253,7 +253,7 @@ function RecurringLeaksSection({ loading, items }: { loading: boolean; items: Gr
 
 function InterventionDecisionSection({ loading, decision }: { loading: boolean; decision: GrowthProfileSnapshot["nextInterventionDecision"] | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Intervention Decision</p>
       <div className="mt-4 space-y-3">
         {loading ? (
@@ -270,7 +270,7 @@ function InterventionDecisionSection({ loading, decision }: { loading: boolean; 
 
 function CoachingPatternsSection({ loading, items }: { loading: boolean; items: GrowthProfileSnapshot["coachingPatterns"] }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coaching Patterns</p>
       <div className="mt-4 space-y-3">
         {loading ? <p className="text-sm text-slate-500">Loading cross-hand patterns.</p> : items.length === 0 ? <p className="text-sm leading-6 text-slate-400">No cross-hand pattern is strong enough yet to be part of the long-horizon coaching read.</p> : items.map((item) => <SignalBlock key={item.type + item.title} label={item.title} detail={`${item.detail} ${item.implication}`.trim()} tone="neutral" />)}
@@ -281,7 +281,7 @@ function CoachingPatternsSection({ loading, items }: { loading: boolean; items: 
 
 function FeaturedConceptCaseSection({ loading, featured }: { loading: boolean; featured: GrowthProfileSnapshot["featuredConceptCase"] | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Featured Concept Case</p>
@@ -315,7 +315,7 @@ function FeaturedConceptCaseSection({ loading, featured }: { loading: boolean; f
 
 function NextActionsSection({ loading, actions, onNavigate }: { loading: boolean; actions: GrowthProfileSnapshot["nextActions"]; onNavigate: (href: string) => void }) {
   return (
-    <section className="rounded-[30px] border border-emerald-500/14 bg-[linear-gradient(180deg,rgba(7,18,24,0.94),rgba(8,16,28,0.9))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-emerald-500/14 bg-[linear-gradient(180deg,rgba(30,8,14,0.94),rgba(30,8,14,0.9))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-emerald-200/85">Next Development Actions</p>
       <p className="mt-2 text-sm leading-6 text-slate-300">Leave the profile with a clear move, not just a reflection on what the data says.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">

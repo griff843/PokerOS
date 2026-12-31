@@ -72,7 +72,7 @@ export function WeaknessExplorer() {
   const deepReviewGroups = useMemo(() => snapshot?.deepReviewGroups ?? [], [snapshot]);
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <ExplorerHeader loading={loading} snapshot={snapshot} />
 
@@ -107,7 +107,7 @@ export function WeaknessExplorer() {
           onStart={startWeaknessBlock}
         />
 
-        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+        <section className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Next Move</p>
@@ -150,7 +150,7 @@ export function WeaknessExplorer() {
 
 function ExplorerHeader({ loading, snapshot }: { loading: boolean; snapshot: WeaknessExplorerSnapshot | null }) {
   return (
-    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
       <div className="space-y-4">
         <div className="space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-200/85">Weakness Explorer</p>
@@ -191,7 +191,7 @@ function PriorityWeaknessesSection({
   onStart: (pool: TableSimActivePool, key: string) => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Priority Weaknesses</p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">The few leaks doing the most damage right now, ranked with explanation instead of raw system labels.</p>
@@ -311,7 +311,7 @@ function MovementSignalsSection({
   signals: WeaknessExplorerSnapshot["movementSignals"];
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Trend / Movement Signals</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">A compact read on which leaks are decaying, which are repairing, and where the trend picture is still thin.</p>
       <div className="mt-4 space-y-3">
@@ -345,7 +345,7 @@ function TrainingRecommendationsSection({
   onCommandCenter: () => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Training Recommendations</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Turn the diagnosis into the next block instead of leaving the screen with a vague idea of what matters.</p>
       <div className="mt-4 space-y-3">
@@ -408,7 +408,7 @@ function DeepReviewSection({
   onStart: (pool: TableSimActivePool, key: string) => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Deep Review Entry</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Related drill families stay tucked behind the diagnosis so the screen stays calm, but the next deeper inspection is still close by.</p>
       <div className="mt-4 grid gap-4 xl:grid-cols-3">

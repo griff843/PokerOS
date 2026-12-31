@@ -212,7 +212,7 @@ export function CommandCenter() {
   ].filter((action): action is { label: string; detail: string; onClick: () => void } => Boolean(action));
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.18),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.18),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <header className="rounded-[32px] border border-white/8 bg-[linear-gradient(135deg,rgba(17,24,39,0.88),rgba(10,15,28,0.82))] px-6 py-6 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm">
           <div className="flex flex-wrap items-start justify-between gap-4">
@@ -329,7 +329,7 @@ function DailyFocusCard({
     : snapshot?.dailyFocus.reasons ?? [];
 
   return (
-    <section className="rounded-[36px] border border-emerald-400/16 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.22),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] p-6 shadow-[0_34px_110px_rgba(0,0,0,0.42)] sm:p-7">
+    <section className="rounded-[36px] border border-emerald-400/16 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.22),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] p-6 shadow-[0_34px_110px_rgba(0,0,0,0.42)] sm:p-7">
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)] xl:items-start">
         <div className="space-y-5">
           <div className="space-y-3">
@@ -358,7 +358,7 @@ function DailyFocusCard({
             type="button"
             onClick={primaryAction.onClick}
             disabled={loading || starting}
-            className="inline-flex min-w-[260px] items-center justify-center rounded-[26px] bg-emerald-500 px-6 py-4 text-base font-semibold text-slate-950 shadow-[0_18px_44px_rgba(16,185,129,0.36)] transition hover:bg-emerald-400 disabled:cursor-wait disabled:bg-emerald-700/70 disabled:text-white"
+            className="inline-flex min-w-[260px] items-center justify-center rounded-[26px] bg-emerald-500 px-6 py-4 text-base font-semibold text-slate-950 shadow-[0_18px_44px_rgba(94,155,208,0.36)] transition hover:bg-emerald-400 disabled:cursor-wait disabled:bg-emerald-700/70 disabled:text-white"
           >
             {primaryAction.cta}
           </button>
@@ -443,7 +443,7 @@ function MomentumCard({
   signals: Array<{ label: string; detail: string; tone: "good" | "warning" | "neutral" }>;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Momentum Snapshot</p>
@@ -461,7 +461,7 @@ function MomentumCard({
 
 function CoachBriefingCard({ loading, snapshot }: { loading: boolean; snapshot: CommandCenterSnapshot | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coach Briefing</p>
       <div className="mt-4 space-y-4">
         <div>
@@ -490,7 +490,7 @@ function LeadConceptCaseCard({ snapshot }: { snapshot: CommandCenterSnapshot | n
   const lead = snapshot?.leadConceptCase;
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Lead Concept Case</p>
@@ -537,7 +537,7 @@ function FollowUpMonitorCard({ snapshot }: { snapshot: CommandCenterSnapshot | n
   }
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Follow-Up Monitor</p>
@@ -656,7 +656,7 @@ function PriorityLeaksCard({
   const leaks = snapshot?.priorityLeaks ?? [];
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Priority Leaks</p>
@@ -708,7 +708,7 @@ function PriorityLeaksCard({
 
 function RecentWorkCard({ work }: { work: Array<{ title: string; detail: string; outcome: string; tsLabel: string }> }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Recent Work</p>
@@ -745,7 +745,7 @@ function SecondaryActionsCard({
   actions: Array<{ label: string; detail: string; onClick: () => void }>;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Next Actions</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Clear ways to continue without hunting through the app.</p>
       <div className="mt-4 grid gap-3">
@@ -830,7 +830,7 @@ function NextInterventionDecisionCard({ snapshot }: { snapshot: CommandCenterSna
   const decision = snapshot?.nextInterventionDecision;
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Next Intervention Call</p>
         <p className="mt-2 text-sm leading-6 text-slate-400">What the system thinks should happen next in the intervention loop.</p>
@@ -858,7 +858,7 @@ function CoachingPatternsCard({ snapshot }: { snapshot: CommandCenterSnapshot | 
   const patterns = snapshot?.coachingPatterns ?? [];
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Cross-Hand Patterns</p>
         <p className="mt-2 text-sm leading-6 text-slate-400">Only the repeat patterns strong enough to change coaching priority.</p>
@@ -883,7 +883,7 @@ function InterventionsCard({ snapshot }: { snapshot: CommandCenterSnapshot | nul
   const completed = snapshot?.interventions.completed ?? [];
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coaching Memory</p>
         <p className="mt-2 text-sm leading-6 text-slate-400">Active interventions, completed blocks, and whether the last coaching prescription actually moved the score.</p>

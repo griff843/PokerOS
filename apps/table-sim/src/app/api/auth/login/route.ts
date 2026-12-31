@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authTokenFor } from "../../../../lib/auth-token";
 
 interface LoginRequestBody {
   passcode: string;
@@ -29,7 +30,7 @@ export async function POST(req: NextRequest) {
   }
 
   const response = NextResponse.json({ ok: true });
-  response.cookies.set("coach_auth", "1", {
+  response.cookies.set("coach_auth", await authTokenFor(expected), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

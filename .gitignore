@@ -12,3 +12,4 @@ out/
 apps/table-sim/.next/
 apps/table-sim/out/
 apps/table-sim/.env.local
+apps/table-sim/tsconfig.tsbuildinfo
