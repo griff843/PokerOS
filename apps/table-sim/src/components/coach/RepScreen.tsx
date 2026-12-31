@@ -50,7 +50,7 @@ export function RepScreen({ rep, dayKey, track, onSaved, onNext }: RepScreenProp
   const heading = useRef<HTMLHeadingElement>(null);
 
   // On a phone the last result leaves the page scrolled past the table.
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
 
   useEffect(() => {
     if (step !== "act") heading.current?.focus();
