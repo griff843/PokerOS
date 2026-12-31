@@ -21,12 +21,12 @@ describe("content-loader", () => {
   it("loads nodes from content/nodes idempotently", () => {
     const nodesDir = path.join(CONTENT_DIR, "nodes");
     const count1 = loadNodes(db, nodesDir);
-    expect(count1).toBe(51);
-    expect(getAllNodes(db)).toHaveLength(51);
+    expect(count1).toBe(56);
+    expect(getAllNodes(db)).toHaveLength(56);
 
     const count2 = loadNodes(db, nodesDir);
-    expect(count2).toBe(51);
-    expect(getAllNodes(db)).toHaveLength(51);
+    expect(count2).toBe(56);
+    expect(getAllNodes(db)).toHaveLength(56);
   });
 
   it("loads canonical drills from content/drills idempotently", () => {
@@ -34,13 +34,13 @@ describe("content-loader", () => {
 
     const drillsDir = path.join(CONTENT_DIR, "drills");
     const count1 = loadDrills(db, drillsDir);
-    expect(count1).toBe(241);
-    expect(getAllDrills(db)).toHaveLength(241);
+    expect(count1).toBe(299);
+    expect(getAllDrills(db)).toHaveLength(299);
     expect(CanonicalDrillSchema.parse(JSON.parse(getAllDrills(db)[0].content_json)).drill_id).toBeTruthy();
 
     const count2 = loadDrills(db, drillsDir);
-    expect(count2).toBe(241);
-    expect(getAllDrills(db)).toHaveLength(241);
+    expect(count2).toBe(299);
+    expect(getAllDrills(db)).toHaveLength(299);
   });
 
   it("loads truth-rich exemplar drills with authored history, steps, and pool contrast", () => {
@@ -72,8 +72,8 @@ describe("content-loader", () => {
 
   it("loads all content with loadAllContent", () => {
     const result = loadAllContent(db, CONTENT_DIR);
-    expect(result.nodes).toBe(51);
-    expect(result.drills).toBe(241);
+    expect(result.nodes).toBe(56);
+    expect(result.drills).toBe(299);
   });
 
   it("returns 0 for non-existent directories", () => {

@@ -121,7 +121,8 @@ export function createTableSimSessionPlan({
     }
   }
 
-  return TableSimSessionPlanSchema.parse(plan);
+  // A concept with no matching drills must not cost the player a session.
+  return TableSimSessionPlanSchema.parse(plan.drills.length > 0 ? plan : basePlan);
 }
 
 

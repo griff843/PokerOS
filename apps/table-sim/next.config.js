@@ -8,6 +8,10 @@ const nextConfig = {
       __dirname,
       "../../packages/core/src/browser.ts"
     );
+    config.resolve.alias["@poker-coach/db"] = path.resolve(
+      __dirname,
+      "../../packages/db/src/index.ts"
+    );
     return config;
   },
 };

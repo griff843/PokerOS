@@ -22,7 +22,7 @@ export default function LoginPage() {
       });
 
       if (res.ok) {
-        router.push("/app/session");
+        router.push("/app/today");
       } else {
         const data = await res.json();
         setError(data.error || "Invalid passcode");
@@ -37,8 +37,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-center mb-2">Poker Coach OS</h1>
-        <p className="text-gray-400 text-center mb-8 text-sm">Table Sim</p>
+        <h1 className="text-2xl font-bold text-center mb-8">Poker OS</h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

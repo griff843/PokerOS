@@ -108,7 +108,7 @@ export function FollowUpAuditView() {
   }
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(14,116,67,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <AuditHeader loading={loading} summary={summary} />
 
@@ -142,7 +142,7 @@ export function FollowUpAuditView() {
 
 function AuditHeader({ loading, summary }: { loading: boolean; summary: FollowUpAuditSummary | null }) {
   return (
-    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
       <div className="space-y-4">
         <div className="space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-200/85">Follow-Up Audits</p>
@@ -190,7 +190,7 @@ function HealthCard({ loading, summary }: { loading: boolean; summary: FollowUpA
       : "border-white/8 bg-black/20";
 
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Assignment Health</p>
       <div className={`mt-4 rounded-[24px] border p-4 ${healthTone}`}>
         <p className="text-2xl font-semibold text-white">{summary?.health.label ?? (loading ? "Loading" : "No data")}</p>
@@ -207,7 +207,7 @@ function HealthCard({ loading, summary }: { loading: boolean; summary: FollowUpA
 
 function ProfileCountsCard({ loading, summary }: { loading: boolean; summary: FollowUpAuditSummary | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Uncertainty Profiles</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Which reconstruction states are driving the most follow-up assignments lately.</p>
       <div className="mt-4 space-y-3">
@@ -256,7 +256,7 @@ function RecentAuditsCard({
   onSortModeChange: (value: "newest" | "warning_heavy") => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Recent Audit Entries</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">The latest follow-up blocks, with enough detail to spot when the assignment engine is drifting.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-3">
@@ -359,7 +359,7 @@ function RecentAuditsCard({
 
 function BucketDistributionCard({ loading, summary }: { loading: boolean; summary: FollowUpAuditSummary | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Bucket Distribution</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">How the assignment engine is currently spreading work across exact-match, transfer, bridge, and memory-decisive reps.</p>
       <div className="mt-4 space-y-3">
@@ -388,7 +388,7 @@ function BucketDistributionCard({ loading, summary }: { loading: boolean; summar
 
 function TrendCard({ loading, summary }: { loading: boolean; summary: FollowUpAuditSummary | null }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Trend Deltas</p>
       <p className="mt-2 text-sm leading-6 text-slate-400">Recent vs previous bucket movement, so we can see if the planner is quietly over-indexing one kind of follow-up rep.</p>
       <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-5">

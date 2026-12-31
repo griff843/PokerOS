@@ -1028,3 +1028,30 @@ difficulty            integer 1-5
 ### Future Session Logger
 
 **Writes**: Creates drills in canonical format from logged hands. Sets `metadata.source: "session_import"` and `metadata.source_hand_id` to link back to the original hand. The scenario model captures all the information a hand logger would record.
+
+## Trust Fields
+
+`metadata.provenance` says why the answer should be believed:
+
+```json
+"provenance": { "basis": "consensus", "note": "Standard nine-handed theory. No solver was run for this hand." }
+```
+
+- `basis` is `solver` or `consensus`. `solver` requires a real run, with the tool and inputs named in `note`.
+
+`metadata.loop_ready: true` puts a drill in the daily loop. Set it only when the prompt is short and holds back the answer, every fact in the explanation is right, and the first diagnostic question has exactly one right option.
+
+`coaching_context.bet_model` lets a bet-or-check decision be proved by arithmetic. Hero must be last to act, on the turn or river:
+
+```json
+"bet_model": {
+  "bet_pct_pot": 75,
+  "calls": [{ "label": "Kings", "combos": ["KQs", "KJo"] }],
+  "folds": [{ "label": "Missed spades", "combos": ["As5s", "7s6s"] }]
+}
+```
+
+- Combos must be readable: `AKs`, `AKo`, `AK`, `77`, `77-99` or exact cards. Prose makes the check return nothing.
+- Raises go in `calls`.
+- River facing-a-bet drills are checked from `range_support.value_buckets` and `bluff_buckets` in the same way.
+- If the arithmetic contradicts `answer.correct`, the drill is pulled. `pnpm audit:truth` lists those.

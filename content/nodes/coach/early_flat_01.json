@@ -1,0 +1,18 @@
+{
+  "node_id": "early_flat_01",
+  "name": "Facing an Open Before the Flop",
+  "version": "1.0.0",
+  "context": {
+    "player_count_flop": 2,
+    "position": "IP",
+    "street": "preflop",
+    "pot_type": "SRP"
+  },
+  "triggers": [
+    "cold_call_live",
+    "preflop_3bet"
+  ],
+  "defaults": {
+    "population_toggle": "B"
+  }
+}

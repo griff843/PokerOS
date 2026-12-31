@@ -1,0 +1,19 @@
+{
+  "node_id": "turn_pressure_01",
+  "name": "Turn Barrel or Check",
+  "version": "1.0.0",
+  "context": {
+    "player_count_flop": 2,
+    "position": "IP",
+    "street": "turn",
+    "pot_type": "SRP"
+  },
+  "triggers": [
+    "range_advantage_ip",
+    "turn_give_up",
+    "equity_denial"
+  ],
+  "defaults": {
+    "population_toggle": "B"
+  }
+}

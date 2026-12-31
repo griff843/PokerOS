@@ -6,6 +6,22 @@ These 11 issues are ordered by execution priority. Create them using the templat
 
 Issues 1–4 are required by the PM system spec. Issues 5–11 are the next logical follow-on lanes from repo truth.
 
+> **Audited 2026-12-31 (issue #15). Do not create GitHub issues from this file.** It is kept as history. Current issue bodies are in [GITHUB_ISSUE_CREATION_PACKET.md](GITHUB_ISSUE_CREATION_PACKET.md), and current status is in [COACH_EQUIVALENCE_GAP_TRACKER.md](COACH_EQUIVALENCE_GAP_TRACKER.md).
+>
+> | Draft | Now | Why |
+> |---|---|---|
+> | 1. Reconcile gap tracker | Replaced by #15, done | The tracker cites a file for every changed row. |
+> | 2. Play to database write path | Stale, done | `writeAttempt` in `apps/table-sim/src/lib/study-persistence.ts`, called by `/api/attempts` and `/api/coach/reps`. Test: `coach-server.test.ts`. |
+> | 3. Intervention surface end to end | Stale, built | `session-plan-server.ts` starts the intervention, `coaching-memory.ts` updates it. |
+> | 4. Real-hand loop audit | Replaced by #20 and #21 | The loop exists. What is left is parser coverage and comparison depth. |
+> | 5. Content depth uplift | Replaced by #17 and #18 | 274 of 299 drills have history and context. Answer truth is the larger gap. |
+> | 6. Reasoning prompts in play | Stale, done | `reason-check.ts` and `CoachingPanel.tsx`. Diagnoses save to `coaching_diagnoses`. |
+> | 7. Daily plan to session bridge | Replaced by #16 | `/app/today` now deals the day directly. The older `/app/daily` page still does not prefill `/app/session`. |
+> | 8. SRS updates from the web | Was a real bug, fixed | The web never wrote `srs`. `writeAttempt` now does it in the same transaction. |
+> | 9. Adjacent lanes | Started | 48 hands in `content/drills/live_cash_coach_block_one.json`: early flats, 3-bets, turn barrels, river bluffs, river value. Ten more rebuilt bluff-catches are in `live_cash_coach_bluff_catch.json`. |
+> | 10. Roadmap phase cross-reference | Still open, low value | `docs/roadmaps/README.md` says which document governs. No mapping table exists. |
+> | 11. Follow-up audit persistence | Stale, built | `/api/real-hands/follow-up-session` writes `follow_up_assignment_audits`. |
+
 ---
 
 ## Issue 1 — [AUDIT] Reconcile gap tracker against route and DB truth

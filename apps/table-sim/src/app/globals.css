@@ -2,11 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --rail: #260810;
+  --cloth: #4a101d;
+  --cloth-lit: #611728;
+  --cloth-deep: #370b15;
+  --line: rgba(243, 234, 219, 0.16);
+  --bone: #fbf5ea;
+  --bone-dim: #d8bfb6;
+  --ink: #1b1719;
+  --suit-red: #c2182b;
+  /* Data and state. Blue is value and right; orange is bluff and wrong. */
+  --blue: #5e9bd0;
+  --orange: #cf7a2e;
+  --chip: #bbd5ec;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
-  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--rail);
 }
 
 body {
-  @apply bg-gray-950 text-gray-100 min-h-screen;
+  font-family: "Archivo Variable", system-ui, sans-serif;
+  background: var(--rail);
+  color: var(--bone);
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--chip);
+  outline-offset: 3px;
 }

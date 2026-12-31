@@ -14,7 +14,7 @@ export function RecommendedTrainingBlockCard({
   onOpen?: () => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-amber-500/18 bg-[linear-gradient(180deg,rgba(245,158,11,0.12),rgba(15,23,42,0.92))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-amber-500/18 bg-[linear-gradient(180deg,rgba(245,158,11,0.12),rgba(30,8,14,0.92))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-sm">
       <div className="space-y-4">
         <div className="space-y-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200/85">Recommended Training Block</p>

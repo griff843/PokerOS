@@ -110,7 +110,7 @@ function ReviewHeader({
   mixLabel: string;
 }) {
   return (
-    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(16,185,129,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(94,155,208,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
       <div className="space-y-4">
         <div className="space-y-3">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-emerald-200/85">Session Review</p>
@@ -136,7 +136,7 @@ function PerformanceOverview({
   items: Array<{ label: string; value: string; detail: string; tone: "good" | "warning" | "neutral" }>;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Performance Overview</p>
         <p className="mt-2 text-sm leading-6 text-slate-400">A compact read on how the session landed, without turning the page into a score report.</p>
@@ -156,7 +156,7 @@ function WhatMovedToday({
   items: Array<{ label: string; title: string; detail: string; tone: "good" | "warning" | "neutral" }>;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">What Moved Today</p>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">The few session-level shifts that matter most for improvement, kept selective and coach-readable.</p>
@@ -176,7 +176,7 @@ function CoachDebriefCard({
   debrief: { takeaway: string; leak: string; pattern: string; nextFocus: string };
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Coach Debrief</p>
       <div className="mt-4 space-y-4">
         <DebriefPanel title="Strongest takeaway" text={debrief.takeaway} tone="neutral" />
@@ -221,7 +221,7 @@ function ImportantDrillsSection({
   onReview: (tagFilter: string | null) => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.9),rgba(9,14,27,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.9),rgba(30,8,14,0.84))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">Important Drills To Review</p>
         <p className="mt-2 text-sm leading-6 text-slate-400">A short queue of the highest-value spots to revisit, so deeper review stays intentional instead of sprawling.</p>
@@ -289,7 +289,7 @@ function AssignmentAuditCard({
   };
 }) {
   return (
-    <section className="rounded-[30px] border border-sky-500/14 bg-[linear-gradient(180deg,rgba(9,25,39,0.92),rgba(8,16,28,0.88))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-sky-500/14 bg-[linear-gradient(180deg,rgba(9,25,39,0.92),rgba(30,8,14,0.88))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur-sm">
       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-200/85">{audit.title}</p>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-200">{audit.detail}</p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -352,7 +352,7 @@ function NextActionSection({
   onAction: (action: SessionReviewAction) => void;
 }) {
   return (
-    <section className="rounded-[30px] border border-emerald-500/14 bg-[linear-gradient(180deg,rgba(7,18,24,0.94),rgba(8,16,28,0.9))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm">
+    <section className="rounded-[30px] border border-emerald-500/14 bg-[linear-gradient(180deg,rgba(30,8,14,0.94),rgba(30,8,14,0.9))] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.32)] backdrop-blur-sm">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.08fr)_minmax(300px,0.92fr)] xl:items-start">
         <div className="space-y-4">
           <div>
@@ -365,7 +365,7 @@ function NextActionSection({
             <button
               type="button"
               onClick={() => onAction(primary)}
-              className="mt-5 inline-flex min-w-[240px] items-center justify-center rounded-[22px] bg-emerald-500 px-5 py-4 text-base font-semibold text-slate-950 shadow-[0_16px_40px_rgba(16,185,129,0.32)] transition hover:bg-emerald-400"
+              className="mt-5 inline-flex min-w-[240px] items-center justify-center rounded-[22px] bg-emerald-500 px-5 py-4 text-base font-semibold text-slate-950 shadow-[0_16px_40px_rgba(94,155,208,0.32)] transition hover:bg-emerald-400"
             >
               {primary.label}
             </button>

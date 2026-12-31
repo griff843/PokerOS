@@ -81,16 +81,6 @@
         "required_tags": [
           "preflop_3bet"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C 3-bets only premiums (KK+, AK). AJo is dominated far too often — fold is best, call is a modest mistake.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
       }
     },
     "tags": [
@@ -194,16 +184,6 @@
           "RAISE"
         ],
         "explanation": "Standard call IP. KQs realizes equity well and flops well.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C's tight 3-bet range makes KQs a dominated call. Prefer folding.",
         "required_tags": [
           "preflop_3bet"
         ]
@@ -311,14 +291,6 @@
         "required_tags": [
           "preflop_3bet"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C only 3-bets premiums — you're dominated too often and set odds don't compensate.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
       }
     },
     "tags": [
@@ -423,14 +395,6 @@
         "required_tags": [
           "preflop_3bet"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C's tight BTN 3-bet range dominates ATo heavily.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
       }
     },
     "tags": [
@@ -528,14 +492,6 @@
         "correct": "FOLD",
         "accepted": [],
         "explanation": "Clear fold. OOP equity realization with QJo is poor.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Fold by a wide margin vs tight 3-bet range.",
         "required_tags": [
           "preflop_3bet"
         ]
@@ -645,16 +601,6 @@
         "required_tags": [
           "preflop_3bet"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C holds JJ+ heavily — TT is crushed by their value range. Leaning toward fold.",
-        "required_tags": [
-          "preflop_3bet"
-        ]
       }
     },
     "tags": [
@@ -682,7 +628,7 @@
     "node_id": "srp_01",
     "version": "1.0.0",
     "title": "SRP Flop C-Bet IP — Dry Board Size",
-    "prompt": "BTN opens 2.5bb, BB calls. Flop K72r. BB checks. You're BTN with AhKd. What is your c-bet sizing?",
+    "prompt": "BTN opens 2.5bb, BB calls. Flop K72r. BB checks. You're BTN with AhKs. What is your c-bet sizing?",
     "scenario": {
       "game": "NLHE Cash",
       "street": "flop",
@@ -701,7 +647,7 @@
       },
       "hero_hand": [
         "Ah",
-        "Kd"
+        "Ks"
       ],
       "action_history": [
         {
@@ -731,20 +677,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 75%+ pot"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "cbet_dry_flop",
@@ -754,7 +700,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Pool A calls small bets and over-folds large ones on static boards. Small sizing extracts more total value.",
         "required_tags": [
@@ -763,20 +709,9 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Standard small c-bet. BB calls flop and gives up on king-high turns frequently.",
-        "required_tags": [
-          "cbet_dry_flop",
-          "range_advantage_ip"
-        ]
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C over-defends OOP — larger sizing extracts more vs sticky calling stations.",
         "required_tags": [
           "cbet_dry_flop",
           "range_advantage_ip"
@@ -858,20 +793,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet small (33%)"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet large (75%+)"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "cbet_dry_flop",
@@ -881,7 +816,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Pool A calls frequently — small bluffs with backdoor equity are +EV.",
         "required_tags": [
@@ -890,20 +825,11 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "explanation": "Bet small or check back. Both are fine — betting is slightly better to deny equity and build pot for turns.",
-        "required_tags": [
-          "cbet_dry_flop",
-          "equity_denial"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C doesn't fold to small bets and doesn't bluff enough — check and go to turn for free.",
         "required_tags": [
           "cbet_dry_flop",
           "equity_denial"
@@ -985,22 +911,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 67%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "cbet_dry_flop"
@@ -1009,9 +935,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "explanation": "Pool A folds too much — thin c-bet with overs is fine.",
         "required_tags": [
@@ -1019,19 +945,11 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Check back is better here. BB has strong range equity on 654r.",
-        "required_tags": [
-          "cbet_dry_flop"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C calls too often — don't burn money c-betting AQ on a BB-favored board.",
         "required_tags": [
           "cbet_dry_flop"
         ]
@@ -1112,22 +1030,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+ pot"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "cbet_wet_flop",
@@ -1137,9 +1055,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A chases draws — large sizing extracts from calling stations and protects equity.",
         "required_tags": [
@@ -1148,20 +1066,11 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "explanation": "Medium sizing (50-67%) is standard. Large is fine with nut draw.",
-        "required_tags": [
-          "cbet_wet_flop",
-          "nut_advantage"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C folds too much to overbets — medium sizing keeps them in with worse.",
         "required_tags": [
           "cbet_wet_flop",
           "nut_advantage"
@@ -1243,20 +1152,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 67%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "cbet_wet_flop"
@@ -1265,9 +1174,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A calls wide on wet boards — thin bluff with K4o loses money.",
         "required_tags": [
@@ -1275,17 +1184,9 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Check back. No equity, no draws, bad bluff candidate on a connected board.",
-        "required_tags": [
-          "cbet_wet_flop"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C calls or raises — avoid bluffing here.",
         "required_tags": [
           "cbet_wet_flop"
         ]
@@ -1366,22 +1267,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "cbet_wet_flop",
@@ -1391,9 +1292,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "explanation": "Pool A calls large bets with draws. 75% extracts value while denying equity.",
         "required_tags": [
@@ -1402,20 +1303,11 @@
         ]
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pot-size or close to it. Protect your equity vs flush/straight draws.",
-        "required_tags": [
-          "cbet_wet_flop",
-          "equity_denial"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C over-folds large bets — medium sizing keeps them in and extracts more.",
         "required_tags": [
           "cbet_wet_flop",
           "equity_denial"
@@ -1513,20 +1405,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "turn_give_up"
@@ -1535,9 +1427,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A calls too light on turns — thin bluff with ace-high is losing here. Check back.",
         "required_tags": [
@@ -1545,19 +1437,9 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Give up. No equity, connected turn, BB has calling range.",
-        "required_tags": [
-          "turn_give_up"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [
-          "FOLD"
-        ],
-        "explanation": "Pool C folds too much to pressure — small turn barrel can work but is still marginal.",
         "required_tags": [
           "turn_give_up"
         ]
@@ -1654,22 +1536,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "polar_turn_big_bet",
@@ -1679,9 +1561,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A calls light — large barrel extracts fold equity and builds pot with strong equity.",
         "required_tags": [
@@ -1690,20 +1572,11 @@
         ]
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Strong barrel candidate. Fire large on the turn.",
-        "required_tags": [
-          "polar_turn_big_bet",
-          "equity_denial"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C folds to anything — medium sizing keeps them calling and doesn't over-rep.",
         "required_tags": [
           "polar_turn_big_bet",
           "equity_denial"
@@ -1801,22 +1674,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Overbet 125%+"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "polar_turn_big_bet",
@@ -1826,9 +1699,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "explanation": "Pool A calls and folds rivers predictably — extract value with medium turns and larger rivers.",
         "required_tags": [
@@ -1837,20 +1710,11 @@
         ]
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Overbet spot. You have most of the nut combos on K722.",
-        "required_tags": [
-          "polar_turn_big_bet",
-          "overbet_opportunity"
-        ]
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "explanation": "Pool C over-folds to overbets — polarize for maximum pressure.",
         "required_tags": [
           "polar_turn_big_bet",
           "overbet_opportunity"
@@ -1937,20 +1801,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "probe_bet_turn"
@@ -1959,7 +1823,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Pool A calls probes with weak pairs. Extract value from J-x worse and Kx hands that won't fold to one probe.",
         "required_tags": [
@@ -1967,19 +1831,11 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "FOLD"
+          "CHECK"
         ],
         "explanation": "Probe is strong. Check is also fine if BTN rarely folds — build pot with J6 on J-high turn.",
-        "required_tags": [
-          "probe_bet_turn"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C folds to probes too often — consider checking to induce their weak bets instead.",
         "required_tags": [
           "probe_bet_turn"
         ]
@@ -2065,20 +1921,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 100%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "probe_bet_turn"
@@ -2087,9 +1943,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A calls too often — thin probe with A-high loses money.",
         "required_tags": [
@@ -2097,17 +1953,9 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Check. A7 has no equity to build a pot with.",
-        "required_tags": [
-          "probe_bet_turn"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C folds to any aggression — probe works but is still a marginal exploit.",
         "required_tags": [
           "probe_bet_turn"
         ]
@@ -2138,8 +1986,8 @@
     "drill_id": "lc_srp04_03",
     "node_id": "srp_04",
     "version": "1.0.0",
-    "title": "SRP OOP Turn Probe — Two-Pair Lead",
-    "prompt": "BB calls BTN open. BTN checks back flop K82r. Turn 8h. You're BB with Kh8c (turned two pair). Lead or check?",
+    "title": "SRP OOP Turn Probe — Full House Lead",
+    "prompt": "BB calls BTN open. BTN checks back flop K82r. Turn 8h. You're BB with Kh8s (turned a full house). Lead or check?",
     "scenario": {
       "game": "NLHE Cash",
       "street": "turn",
@@ -2158,7 +2006,7 @@
       },
       "hero_hand": [
         "Kh",
-        "8c"
+        "8s"
       ],
       "action_history": [
         {
@@ -2193,33 +2041,33 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 50-67%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Overbet 125%+"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "probe_bet_turn"
       ],
-      "explanation": "K88 gives you the nuts essentially (top full house). BTN's range is capped after checking back — they likely have K-x, middle pairs, or missed draws. Overbet probe to extract maximum value. BTN cannot have 88 here (they'd have bet the flop). Your full house crushes their range."
+      "explanation": "Kings and eights became a full house, close to the best hand possible. BTN's range is capped after checking back — they likely have K-x, middle pairs, or missed draws. Overbet probe to extract maximum value. Your full house crushes their range."
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "explanation": "Pool A calls often but folds to extreme sizes — 67% extracts the most over multiple streets.",
         "required_tags": [
@@ -2227,19 +2075,11 @@
         ]
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Overbet for max value. BTN's capped range cannot fight back.",
-        "required_tags": [
-          "probe_bet_turn"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C folds to overbets — extract with medium sizing instead.",
         "required_tags": [
           "probe_bet_turn"
         ]
@@ -2271,7 +2111,7 @@
     "node_id": "srp_05",
     "version": "1.0.0",
     "title": "SRP River Bluff-Catch — Top Pair vs Large Bet",
-    "prompt": "BB called BTN's flop/turn bets. River 5d completes flush. BTN bets 85% pot. You're BB with Kd9c on Kh8s4s5d. Call or fold?",
+    "prompt": "BB called BTN's flop/turn bets. River 2s completes flush. BTN bets 85% pot. You're BB with Kd9c on Kh8s4s5d2s. Call or fold?",
     "scenario": {
       "game": "NLHE Cash",
       "street": "river",
@@ -2286,7 +2126,7 @@
           "4s"
         ],
         "turn": "5d",
-        "river": "5d"
+        "river": "2s"
       },
       "hero_hand": [
         "Kd",
@@ -2377,7 +2217,7 @@
       "required_tags": [
         "overbluff_punish"
       ],
-      "explanation": "BTN bet three streets in a SRP and faces a flush-completing river. KQ9 trips is a strong hand, but BTN's three-street range is weighted toward flushes and strong made hands. Unless you have a clear read this villain over-bluffs, the call is thin. vs Pool B (under-bluffs), fold is correct."
+      "explanation": "BTN bet three streets in a SRP and faces a flush-completing river. Top pair with a nine kicker is a real hand, but BTN's three-street range is weighted toward flushes and strong made hands. Unless you have a clear read this villain over-bluffs, the call is thin. vs Pool B (under-bluffs), fold is correct."
     },
     "answer_by_pool": {
       "A": {
@@ -2394,14 +2234,6 @@
         "correct": "FOLD",
         "accepted": [],
         "explanation": "Pool B under-bluffs three streets. Fold top pair to a flush-completing river.",
-        "required_tags": [
-          "overbluff_punish"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C is value-heavy three streets. Fold is clear.",
         "required_tags": [
           "overbluff_punish"
         ]
@@ -2550,15 +2382,6 @@
         "correct": "FOLD",
         "accepted": [],
         "explanation": "Pool B wouldn't fire rivers with air consistently — fold without additional reads.",
-        "required_tags": [
-          "overbluff_punish",
-          "underfold_exploit"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C never over-bluffs — fold.",
         "required_tags": [
           "overbluff_punish",
           "underfold_exploit"
@@ -2718,15 +2541,6 @@
           "blocker_effect",
           "overbluff_punish"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C is value-heavy — fold.",
-        "required_tags": [
-          "blocker_effect",
-          "overbluff_punish"
-        ]
       }
     },
     "tags": [
@@ -2810,22 +2624,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 25-33% pot"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 67%+ pot"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [
-        "RAISE"
+        "BET_BIG"
       ],
       "required_tags": [
         "3bet_pot_cbet"
@@ -2834,9 +2648,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [
-          "RAISE"
+          "BET_BIG"
         ],
         "explanation": "Pool A calls small bets and over-folds large 3-bet pot c-bets. Small sizing is optimal.",
         "required_tags": [
@@ -2844,17 +2658,9 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Small c-bet is standard. Low SPR means you're going all-in by turn in most lines.",
-        "required_tags": [
-          "3bet_pot_cbet"
-        ]
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [],
-        "explanation": "Pool C over-defends K-x — larger sizing extracts more per call.",
         "required_tags": [
           "3bet_pot_cbet"
         ]
@@ -2941,22 +2747,22 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33-50%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 80%+"
       }
     ],
     "answer": {
-      "correct": "RAISE",
+      "correct": "BET_BIG",
       "accepted": [
-        "CALL"
+        "BET"
       ],
       "required_tags": [
         "3bet_pot_cbet",
@@ -2966,9 +2772,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A calls large bets with draws. Extract and deny equity.",
         "required_tags": [
@@ -2977,18 +2783,9 @@
         ]
       },
       "B": {
-        "correct": "RAISE",
+        "correct": "BET_BIG",
         "accepted": [],
         "explanation": "Large c-bet. Protect KK on a wet board in a 3-bet pot.",
-        "required_tags": [
-          "3bet_pot_cbet",
-          "equity_denial"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C over-folds wet board c-bets. Medium sizing keeps them in.",
         "required_tags": [
           "3bet_pot_cbet",
           "equity_denial"
@@ -3076,20 +2873,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 75%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "3bet_pot_cbet"
@@ -3098,9 +2895,9 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [
-          "CALL"
+          "BET"
         ],
         "explanation": "Pool A is connected — marginal bluff with A8o loses money on Jh9h6d.",
         "required_tags": [
@@ -3108,17 +2905,9 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Check back pure air in 3-bet pots. Save your bluffs for hands with equity.",
-        "required_tags": [
-          "3bet_pot_cbet"
-        ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C over-folds even air — small c-bet can generate folds but is still thin.",
         "required_tags": [
           "3bet_pot_cbet"
         ]
@@ -3249,16 +3038,6 @@
         "correct": "CALL",
         "accepted": [],
         "explanation": "Call and re-evaluate. QQ isn't strong enough to check-raise for value.",
-        "required_tags": [
-          "3bet_pot_cbet"
-        ]
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C never semi-bluffs check-raises — QQ check-raise will fold them out too often. Call.",
         "required_tags": [
           "3bet_pot_cbet"
         ]
@@ -3397,15 +3176,6 @@
           "3bet_pot_cbet",
           "equity_denial"
         ]
-      },
-      "C": {
-        "correct": "CALL",
-        "accepted": [],
-        "explanation": "Pool C folds to check-raises too often with dominated hands. Call and extract on turns.",
-        "required_tags": [
-          "3bet_pot_cbet",
-          "equity_denial"
-        ]
       }
     },
     "tags": [
@@ -3532,14 +3302,6 @@
         "required_tags": [
           "3bet_pot_cbet"
         ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C is value-only with this sizing. Fold all draws.",
-        "required_tags": [
-          "3bet_pot_cbet"
-        ]
       }
     },
     "tags": [
@@ -3627,20 +3389,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 67%+"
       }
     ],
     "answer": {
-      "correct": "CALL",
+      "correct": "BET",
       "accepted": [],
       "required_tags": [
         "multiway_context",
@@ -3650,7 +3412,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Pool A calls wide in multiway pots — small c-bet maximizes calling range.",
         "required_tags": [
@@ -3659,20 +3421,9 @@
         ]
       },
       "B": {
-        "correct": "CALL",
+        "correct": "BET",
         "accepted": [],
         "explanation": "Bet small. AK in a 3-way pot needs to protect vs draws from two players.",
-        "required_tags": [
-          "multiway_context",
-          "cbet_dry_flop"
-        ]
-      },
-      "C": {
-        "correct": "RAISE",
-        "accepted": [
-          "CALL"
-        ],
-        "explanation": "Pool C calls top pair even vs large bets. Medium sizing is fine here.",
         "required_tags": [
           "multiway_context",
           "cbet_dry_flop"
@@ -3764,20 +3515,20 @@
     },
     "options": [
       {
-        "key": "FOLD",
+        "key": "CHECK",
         "label": "Check back"
       },
       {
-        "key": "CALL",
+        "key": "BET",
         "label": "Bet 33%"
       },
       {
-        "key": "RAISE",
+        "key": "BET_BIG",
         "label": "Bet 67%+"
       }
     ],
     "answer": {
-      "correct": "FOLD",
+      "correct": "CHECK",
       "accepted": [],
       "required_tags": [
         "multiway_context"
@@ -3786,7 +3537,7 @@
     },
     "answer_by_pool": {
       "A": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Pool A calls in multiway pots — bluffing two players with QJo is a losing proposition.",
         "required_tags": [
@@ -3794,17 +3545,9 @@
         ]
       },
       "B": {
-        "correct": "FOLD",
+        "correct": "CHECK",
         "accepted": [],
         "explanation": "Check back. Multiway bluffing with air is unprofitable against two calling ranges.",
-        "required_tags": [
-          "multiway_context"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Clear check-back. Save chips for when you have equity.",
         "required_tags": [
           "multiway_context"
         ]
@@ -3936,14 +3679,6 @@
         "correct": "FOLD",
         "accepted": [],
         "explanation": "Clear fold. BB's multiway flop check-raise range is value-heavy.",
-        "required_tags": [
-          "multiway_context"
-        ]
-      },
-      "C": {
-        "correct": "FOLD",
-        "accepted": [],
-        "explanation": "Pool C only raises monsters here. Fold KQ.",
         "required_tags": [
           "multiway_context"
         ]

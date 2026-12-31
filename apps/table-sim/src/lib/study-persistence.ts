@@ -1,25 +1,33 @@
 ﻿import { getAttempt, getAllAttempts, openDatabase, updateAttemptRecord } from "../../../../packages/db/src/index";
-import { insertAttempt, type AttemptRow } from "../../../../packages/db/src/repository";
-import { resolveDbPath } from "./local-study-data";
+import type Database from "better-sqlite3";
+import { computeSrsUpdate } from "../../../../packages/core/src/srs";
+import { getSrs, insertAttempt, upsertSrs, type AttemptRow } from "../../../../packages/db/src/repository";
+import { ensureStudyDatabase } from "./local-study-data";
 import { syncCoachingMemoryForAttemptRow, syncCoachingMemoryForPersistedAttempt } from "./coaching-memory";
 import { toAttemptInsertRow, type PersistedAttemptRecord, type StoredAttemptPayload } from "./study-attempts";
 
-function resolveWritableDbPath(): string {
-  return resolveDbPath() ?? ".local/coach.db";
+/** Save one attempt with everything that depends on it. Call inside a transaction. */
+export function writeAttempt(db: Database.Database, record: PersistedAttemptRecord): void {
+  insertAttempt(db, toAttemptInsertRow(record));
+  upsertSrs(db, computeSrsUpdate(getSrs(db, record.drillId), {
+    drillId: record.drillId,
+    score: record.score,
+    now: new Date(record.timestamp),
+  }));
+  syncCoachingMemoryForPersistedAttempt(db, record);
 }
 
 export function persistAttempt(record: PersistedAttemptRecord): void {
-  const db = openDatabase(resolveWritableDbPath());
+  const db = openDatabase(ensureStudyDatabase());
   try {
-    insertAttempt(db, toAttemptInsertRow(record));
-    syncCoachingMemoryForPersistedAttempt(db, record);
+    db.transaction(() => writeAttempt(db, record))();
   } finally {
     db.close();
   }
 }
 
 export function persistAttemptPatch(args: { attemptId: string; reflection?: string; payload?: StoredAttemptPayload }): AttemptRow | undefined {
-  const db = openDatabase(resolveWritableDbPath());
+  const db = openDatabase(ensureStudyDatabase());
   try {
     updateAttemptRecord(db, args.attemptId, {
       reflection: args.reflection,
@@ -36,7 +44,7 @@ export function persistAttemptPatch(args: { attemptId: string; reflection?: stri
 }
 
 export function loadPersistedAttempts(): AttemptRow[] {
-  const db = openDatabase(resolveWritableDbPath());
+  const db = openDatabase(ensureStudyDatabase());
   try {
     return getAllAttempts(db);
   } finally {

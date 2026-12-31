@@ -47,7 +47,7 @@ export function TableView({
   return (
     <section className="space-y-4">
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.18fr)_minmax(280px,0.82fr)]">
-        <div className="rounded-[34px] border border-amber-900/45 bg-[radial-gradient(circle_at_top,rgba(16,185,129,0.42),rgba(5,46,22,0.95)_48%,rgba(2,6,23,0.96)_100%)] px-4 py-5 shadow-[0_30px_90px_rgba(0,0,0,0.45)] sm:px-6">
+        <div className="rounded-[34px] border border-amber-900/45 bg-[radial-gradient(circle_at_top,rgba(94,155,208,0.42),rgba(94,155,208,0.95)_48%,rgba(30,8,14,0.96)_100%)] px-4 py-5 shadow-[0_30px_90px_rgba(0,0,0,0.45)] sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/75">
               <span className="rounded-full border border-white/10 bg-black/20 px-3 py-1">{activeStreet}</span>

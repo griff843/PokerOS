@@ -76,7 +76,7 @@ export function ReplayInspectorScreen({ state }: { state: ReplayInspectorScreenS
 
 export function ReplayInspectorHeader({ data }: { data: ReplayInspectorResponse }) {
   return (
-    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.18),rgba(15,23,42,0.96)_48%,rgba(2,6,23,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
+    <section className="rounded-[34px] border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(245,158,11,0.18),rgba(30,8,14,0.96)_48%,rgba(30,8,14,0.98)_100%)] px-6 py-6 shadow-[0_30px_100px_rgba(0,0,0,0.38)] sm:px-7 sm:py-7">
       <div className="space-y-5">
         <div className="flex flex-wrap gap-2">
           <HeaderChip label="Coach Replay Inspector" />
@@ -329,7 +329,7 @@ function EmptyPairCard({ text }: { text: string }) {
 
 function ReplayPageFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.14),rgba(3,7,18,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.14),rgba(30,8,14,0.98)_30%),linear-gradient(180deg,#020617_0%,#07111f_58%,#040816_100%)] px-4 py-6 sm:px-5 sm:py-8">
       <div className="mx-auto max-w-7xl">{children}</div>
     </div>
   );
@@ -347,10 +347,10 @@ function ReplayPanel({
   children: ReactNode;
 }) {
   const toneClass = tone === "good"
-    ? "border-emerald-500/14 bg-[linear-gradient(180deg,rgba(7,18,24,0.94),rgba(8,16,28,0.9))]"
+    ? "border-emerald-500/14 bg-[linear-gradient(180deg,rgba(30,8,14,0.94),rgba(30,8,14,0.9))]"
     : tone === "warning"
-      ? "border-amber-500/14 bg-[linear-gradient(180deg,rgba(24,17,7,0.92),rgba(20,14,8,0.88))]"
-      : "border-white/8 bg-[linear-gradient(180deg,rgba(15,23,42,0.92),rgba(9,14,27,0.86))]";
+      ? "border-amber-500/14 bg-[linear-gradient(180deg,rgba(30,8,14,0.92),rgba(30,8,14,0.88))]"
+      : "border-white/8 bg-[linear-gradient(180deg,rgba(30,8,14,0.92),rgba(30,8,14,0.86))]";
 
   return (
     <section className={`rounded-[30px] border p-5 shadow-[0_24px_80px_rgba(0,0,0,0.3)] backdrop-blur-sm ${toneClass}`}>
