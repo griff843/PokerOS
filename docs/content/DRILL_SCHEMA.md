@@ -1039,6 +1039,8 @@ difficulty            integer 1-5
 
 - `basis` is `solver` or `consensus`. `solver` requires a real run, with the tool and inputs named in `note`.
 
+`metadata.loop_ready: true` puts a drill in the daily loop. Set it only when the prompt is short and holds back the answer, every fact in the explanation is right, and the first diagnostic question has exactly one right option.
+
 `coaching_context.bet_model` lets a bet-or-check decision be proved by arithmetic. Hero must be last to act, on the turn or river:
 
 ```json

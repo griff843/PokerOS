@@ -14,11 +14,11 @@ Issues 1–4 are required by the PM system spec. Issues 5–11 are the next logi
 > | 2. Play to database write path | Stale, done | `writeAttempt` in `apps/table-sim/src/lib/study-persistence.ts`, called by `/api/attempts` and `/api/coach/reps`. Test: `coach-server.test.ts`. |
 > | 3. Intervention surface end to end | Stale, built | `session-plan-server.ts` starts the intervention, `coaching-memory.ts` updates it. |
 > | 4. Real-hand loop audit | Replaced by #20 and #21 | The loop exists. What is left is parser coverage and comparison depth. |
-> | 5. Content depth uplift | Replaced by #17 and #18 | 264 of 289 drills have history and context. Answer truth is the larger gap. |
+> | 5. Content depth uplift | Replaced by #17 and #18 | 274 of 299 drills have history and context. Answer truth is the larger gap. |
 > | 6. Reasoning prompts in play | Stale, done | `reason-check.ts` and `CoachingPanel.tsx`. Diagnoses save to `coaching_diagnoses`. |
 > | 7. Daily plan to session bridge | Replaced by #16 | `/app/today` now deals the day directly. The older `/app/daily` page still does not prefill `/app/session`. |
 > | 8. SRS updates from the web | Was a real bug, fixed | The web never wrote `srs`. `writeAttempt` now does it in the same transaction. |
-> | 9. Adjacent lanes | Started | 48 hands in `content/drills/live_cash_coach_block_one.json`: early flats, 3-bets, turn barrels, river bluffs, river value. |
+> | 9. Adjacent lanes | Started | 48 hands in `content/drills/live_cash_coach_block_one.json`: early flats, 3-bets, turn barrels, river bluffs, river value. Ten more rebuilt bluff-catches are in `live_cash_coach_bluff_catch.json`. |
 > | 10. Roadmap phase cross-reference | Still open, low value | `docs/roadmaps/README.md` says which document governs. No mapping table exists. |
 > | 11. Follow-up audit persistence | Stale, built | `/api/real-hands/follow-up-session` writes `follow_up_assignment_audits`. |
 

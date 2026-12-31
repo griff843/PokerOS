@@ -46,8 +46,12 @@ const REPAIR_SHARE = 0.5;
 const MIX_EVERY = 4;
 const DAY_MS = 86_400_000;
 
+/**
+ * A trusted answer is not enough. Many older drills reach the right action with
+ * a long or partly wrong explanation, and the explanation is the lesson.
+ */
 export function servableDrills(drills: CanonicalDrill[]): CanonicalDrill[] {
-  return drills.filter((drill) => assessDrillTruth(drill).servable);
+  return drills.filter((drill) => drill.metadata?.loop_ready === true && assessDrillTruth(drill).servable);
 }
 
 /**

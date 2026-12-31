@@ -65,11 +65,11 @@ describe("drill truth", () => {
   });
 });
 
-describe("block one hands", () => {
+describe("daily loop hands", () => {
   const block = drills.filter((drill) => drill.drill_id.startsWith("coach_"));
 
   it("are all dealt, all explain why, and never have a dominant answer", () => {
-    expect(block).toHaveLength(48);
+    expect(block).toHaveLength(58);
     for (const drill of block) {
       expect(assessDrillTruth(drill).servable, drill.drill_id).toBe(true);
       expect(drill.diagnostic_prompts?.[0].options?.filter((option) => option.matches_expected), drill.drill_id).toHaveLength(1);

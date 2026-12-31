@@ -70,7 +70,7 @@ There is no login on your own computer. The app only listens on this machine. Be
 - **Mistakes**: every miss returns as a different hand after 1, 3, 7 and 21 days. The last two need an explanation in your own words. Then it counts as fixed.
 - **Ratings**: one line per skill. No rating shows until there are eight spaced hands across five spots.
 
-Only hands with a confirmed basis are dealt. Run `pnpm audit:truth` to see how each one is confirmed. No solver has been run on any of them.
+Only hands with a confirmed basis and an edited explanation are dealt, 58 so far. Run `pnpm audit:truth` to see how each one is confirmed. No solver has been run on any of them.
 
 ## Common Commands
 

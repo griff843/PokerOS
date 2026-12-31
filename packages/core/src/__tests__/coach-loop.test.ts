@@ -34,6 +34,16 @@ describe("daily loop", () => {
     expect(reps.some((rep) => rep.teachBack)).toBe(true);
   });
 
+  it("deals only edited hands with short prompts that hold back the answer", () => {
+    const live = servableDrills(drills);
+    expect(live).toHaveLength(58);
+    for (const drill of live) {
+      expect(drill.prompt.split(/\s+/).length, drill.drill_id).toBeLessThan(45);
+      expect(drill.answer.explanation.split(/\s+/).length, drill.drill_id).toBeLessThan(75);
+      expect(drill.prompt, drill.drill_id).not.toMatch(/\b(this is a|should|correct)\b/i);
+    }
+  });
+
   it("deals the same day again after a reload and shrinks as hands are played", () => {
     const ids = (loop: ReturnType<typeof buildDailyLoop>) => loop.reps.map((rep) => rep.drill.drill_id);
     expect(ids(buildDailyLoop(base))).toEqual(ids(buildDailyLoop(base)));

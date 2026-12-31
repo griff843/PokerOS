@@ -1,0 +1,1950 @@
+[
+  {
+    "drill_id": "coach_bc_01",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Second pair, turn checked",
+    "prompt": "$5/$10, 100bb. The button, a regular, bet the flop small and checked the turn. You checked the river and they bet.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "BTN",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 11,
+      "board": {
+        "flop": [
+          "Kd",
+          "8s",
+          "4c"
+        ],
+        "turn": "2h",
+        "river": "5s"
+      },
+      "hero_hand": [
+        "Ah",
+        "8h"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "BTN",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "BTN",
+          "action": "bet",
+          "size_pct_pot": 33
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "BTN",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 66
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "CALL",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "The turn check matters. Most strong kings bet twice, so the river bet comes from a thinner set of kings and a lot of hands that gave up once and are trying again. You need to be good about three times in ten, and you are."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:btn_vs_bb",
+      "concept:line_reading",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_01_why",
+        "prompt": "What does the turn check tell you?",
+        "type": "line_understanding",
+        "concept": "line reading",
+        "expected_reasoning": "Many strong kings would have bet the turn, so the river range has more missed hands than usual.",
+        "options": [
+          {
+            "id": "right",
+            "label": "It took out some strong kings and kept the missed hands in.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "They were trapping with a set.",
+            "diagnosis": "range_construction_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "Nothing. Only the river bet matters.",
+            "diagnosis": "line_misunderstanding"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Folding because second pair feels weak. You are not beating their value. You are beating everything else.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Kings",
+            "combos": [
+              "KJs",
+              "KTs",
+              "K9s",
+              "KJo",
+              "KTo",
+              "AKs"
+            ]
+          },
+          {
+            "label": "Slow-played",
+            "combos": [
+              "44",
+              "K8s"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed broadways",
+            "combos": [
+              "QJs",
+              "QTs",
+              "JTs",
+              "QJo"
+            ]
+          },
+          {
+            "label": "Missed connectors",
+            "combos": [
+              "T9s",
+              "J9s",
+              "97s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_02",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Top pair against three bets",
+    "prompt": "$5/$10, 100bb. The hijack, a passive player who rarely bets without a hand, bet the flop, the turn and now the river.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "HJ",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 30,
+      "board": {
+        "flop": [
+          "Kh",
+          "9c",
+          "5d"
+        ],
+        "turn": "2s",
+        "river": "3c"
+      },
+      "hero_hand": [
+        "Ks",
+        "Js"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "HJ",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "HJ",
+          "action": "bet",
+          "size_pct_pot": 50
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "HJ",
+          "action": "bet",
+          "size_pct_pot": 66
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 75
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "FOLD",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "Nothing got there, and this player still fired three times. Passive players do that with hands that beat KJ. The board has few draws to miss, so there is not much for them to be bluffing with."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:hj_vs_bb",
+      "concept:player_read",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_02_why",
+        "prompt": "Where would the bluffs come from?",
+        "type": "range_construction",
+        "concept": "player read",
+        "expected_reasoning": "Almost nowhere. The board has few draws and this player does not bluff three streets.",
+        "options": [
+          {
+            "id": "right",
+            "label": "There are hardly any. Few draws, and they do not bluff three times.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "Missed flush draws on the turn.",
+            "diagnosis": "range_construction_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "Small pairs trying to push me off a king.",
+            "diagnosis": "pool_assumption_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Top pair on a dry board looks like a call every time. The player and the third bet have already told you it is not.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Better kings",
+            "combos": [
+              "AKs",
+              "AKo",
+              "KQs",
+              "KQo",
+              "K9s"
+            ]
+          },
+          {
+            "label": "Overpairs and sets",
+            "combos": [
+              "AA",
+              "99",
+              "55"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed draws",
+            "combos": [
+              "QTs",
+              "JTs"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_03",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Top pair, the draw missed",
+    "prompt": "$5/$10, 100bb. The cutoff, a regular who keeps firing draws, bet the flop, the turn and now the river.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "CO",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 30,
+      "board": {
+        "flop": [
+          "Qh",
+          "8h",
+          "4c"
+        ],
+        "turn": "2s",
+        "river": "5d"
+      },
+      "hero_hand": [
+        "Qs",
+        "Js"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "CO",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 50
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 66
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 75
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "CALL",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live",
+        "blocker_effect"
+      ],
+      "explanation": "Two hearts on the flop never became three. This player bets their draws all the way, and you hold no heart, so all of those misses are still possible. You lose to the good queens and win often enough to call."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:co_vs_bb",
+      "concept:blockers",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 3,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_03_why",
+        "prompt": "Why does it matter that you hold no heart?",
+        "type": "blocker",
+        "concept": "blockers",
+        "expected_reasoning": "Your hand does not remove any missed heart draws, which are the hands you beat.",
+        "options": [
+          {
+            "id": "right",
+            "label": "All of their missed hearts are still in the deck for them.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "It means they are more likely to have a flush.",
+            "diagnosis": "line_misunderstanding"
+          },
+          {
+            "id": "wrong_b",
+            "label": "It does not. My kicker decides this.",
+            "diagnosis": "blocker_blindness"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Counting only the hands that beat you. The other side of the list is longer here than it looks.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Best queens",
+            "combos": [
+              "AQs",
+              "AQo",
+              "KQs",
+              "KQo"
+            ]
+          },
+          {
+            "label": "Overpairs",
+            "combos": [
+              "AA",
+              "KK"
+            ]
+          },
+          {
+            "label": "Sets and two pair",
+            "combos": [
+              "88",
+              "44",
+              "Q8s"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed hearts",
+            "combos": [
+              "AhKh",
+              "AhJh",
+              "AhTh",
+              "Ah9h",
+              "Ah7h",
+              "Ah6h",
+              "Ah5h",
+              "Ah3h",
+              "KhJh",
+              "KhTh",
+              "Kh9h",
+              "JhTh",
+              "Jh9h",
+              "Th9h",
+              "9h7h",
+              "7h6h",
+              "6h5h"
+            ]
+          },
+          {
+            "label": "Missed straights",
+            "combos": [
+              "JTs",
+              "T9s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_04",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Top pair, wrong cards, big bet",
+    "prompt": "$5/$10, 100bb. The cutoff, a regular who picks their bluffs carefully, bet the flop, the turn and now more than the pot.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "CO",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 30,
+      "board": {
+        "flop": [
+          "Qh",
+          "8h",
+          "4c"
+        ],
+        "turn": "2s",
+        "river": "5d"
+      },
+      "hero_hand": [
+        "Qd",
+        "Th"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "CO",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 50
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 66
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 125
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "FOLD",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live",
+        "blocker_effect"
+      ],
+      "explanation": "The big size asks for more wins, and your ten of hearts takes away the draws that would be bluffing. Both things push the same way. Fold this one and call with a queen that has no heart."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:co_vs_bb",
+      "concept:blockers",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 4,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_04_why",
+        "prompt": "What does your ten of hearts do?",
+        "type": "blocker",
+        "concept": "blockers",
+        "expected_reasoning": "It removes several missed heart draws and straight draws, so fewer of their bets are bluffs.",
+        "options": [
+          {
+            "id": "right",
+            "label": "It removes some of the missed draws I need them to have.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "It helps. It blocks their flushes.",
+            "diagnosis": "blocker_blindness"
+          },
+          {
+            "id": "wrong_b",
+            "label": "Nothing. I have top pair either way.",
+            "diagnosis": "blocker_blindness"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Treating every queen as the same bluff-catcher. The second card often decides it.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Best queens",
+            "combos": [
+              "AQs",
+              "AQo",
+              "KQs",
+              "KQo"
+            ]
+          },
+          {
+            "label": "Overpairs",
+            "combos": [
+              "AA",
+              "KK"
+            ]
+          },
+          {
+            "label": "Sets and two pair",
+            "combos": [
+              "88",
+              "44",
+              "Q8s"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed hearts",
+            "combos": [
+              "AhJh",
+              "AhTh",
+              "Ah5h",
+              "KhJh",
+              "KhTh",
+              "JhTh",
+              "Th9h"
+            ]
+          },
+          {
+            "label": "Missed straights",
+            "combos": [
+              "JTs",
+              "T9s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_05",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Third heart against a passive player",
+    "prompt": "$5/$10, 100bb. The hijack, a passive player, bet the flop and the turn. The third heart comes and they bet again.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "HJ",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 30,
+      "board": {
+        "flop": [
+          "9h",
+          "6h",
+          "2c"
+        ],
+        "turn": "Kd",
+        "river": "3h"
+      },
+      "hero_hand": [
+        "Kc",
+        "Qc"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "HJ",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "HJ",
+          "action": "bet",
+          "size_pct_pot": 50
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "HJ",
+          "action": "bet",
+          "size_pct_pot": 66
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 75
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "FOLD",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "The draw you were charging got there, and a player who slows down when scared did not slow down. King-queen was good on the turn. On this river it beats almost nothing that keeps betting."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:hj_vs_bb",
+      "concept:player_read",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_05_why",
+        "prompt": "What would a passive player do here with one pair?",
+        "type": "pool_assumption",
+        "concept": "player read",
+        "expected_reasoning": "Check it. When they bet through the scary card, the bet is a flush or better than one pair.",
+        "options": [
+          {
+            "id": "right",
+            "label": "Check. So this bet is not one pair.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "Bet, to protect it from the flush.",
+            "diagnosis": "pool_assumption_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "Bet, because they think I missed.",
+            "diagnosis": "pool_assumption_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Calling because you were ahead one card ago. The river is its own decision.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Flushes",
+            "combos": [
+              "AhKh",
+              "AhQh",
+              "AhJh",
+              "AhTh",
+              "Ah5h",
+              "Ah4h",
+              "QhJh",
+              "QhTh",
+              "JhTh",
+              "Th8h",
+              "8h7h"
+            ]
+          },
+          {
+            "label": "Sets and two pair",
+            "combos": [
+              "99",
+              "66",
+              "22",
+              "K9s"
+            ]
+          },
+          {
+            "label": "Better kings",
+            "combos": [
+              "AKs",
+              "AKo"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed straights",
+            "combos": [
+              "87s",
+              "T8s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_06",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Trips with a medium kicker",
+    "prompt": "$5/$10, 100bb. The button, a regular, bet the flop small and checked the turn. The queen pairs on the river and they bet.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "BTN",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 11,
+      "board": {
+        "flop": [
+          "Qc",
+          "9h",
+          "4s"
+        ],
+        "turn": "6d",
+        "river": "Qs"
+      },
+      "hero_hand": [
+        "Qd",
+        "Td"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "BTN",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "BTN",
+          "action": "bet",
+          "size_pct_pot": 33
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "BTN",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 75
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "CALL",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live",
+        "blocker_effect"
+      ],
+      "explanation": "You hold one queen and two are on the board, so only one is left for them. That cuts their better trips down to a handful of hands, while every missed straight is still there. This is a comfortable call."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:btn_vs_bb",
+      "concept:blockers",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_06_why",
+        "prompt": "How many queens can they still have?",
+        "type": "blocker",
+        "concept": "blockers",
+        "expected_reasoning": "One. With two on the board and one in hand, better trips are rare.",
+        "options": [
+          {
+            "id": "right",
+            "label": "One, so better trips are rare.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "Two, so I am often outkicked.",
+            "diagnosis": "blocker_blindness"
+          },
+          {
+            "id": "wrong_b",
+            "label": "It does not matter. Trips always call.",
+            "diagnosis": "threshold_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Worrying about the kicker before counting how many queens are left.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Better queens",
+            "combos": [
+              "AQs",
+              "AQo",
+              "KQs",
+              "KQo",
+              "QJs",
+              "QJo"
+            ]
+          },
+          {
+            "label": "Full houses",
+            "combos": [
+              "99",
+              "44",
+              "66"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed straights",
+            "combos": [
+              "JTs",
+              "KJs",
+              "KTs",
+              "T8s",
+              "87s",
+              "KJo",
+              "KTo",
+              "JTo"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_07",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Second pair against someone who cannot stop",
+    "prompt": "$5/$10, 100bb. The cutoff, who has shown down three failed bluffs tonight, bets the flop, the turn and the river.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "CO",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 37.5,
+      "board": {
+        "flop": [
+          "Js",
+          "8d",
+          "3c"
+        ],
+        "turn": "2h",
+        "river": "4s"
+      },
+      "hero_hand": [
+        "Kh",
+        "8h"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "CO",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 66
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "CO",
+          "action": "bet",
+          "size_pct_pot": 75
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 75
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "CALL",
+      "accepted": [],
+      "required_tags": [
+        "overbluff_punish",
+        "bluff_catch_live"
+      ],
+      "explanation": "Against most players this folds. This one has shown you three times that a third bet does not need a hand. The draws missed, and your pair beats all of them. Pay the price and be ready to look silly sometimes."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:co_vs_bb",
+      "concept:player_read",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 3,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_07_why",
+        "prompt": "What makes second pair good enough here?",
+        "type": "pool_assumption",
+        "concept": "player read",
+        "expected_reasoning": "This player's third bet includes far more missed hands than normal, and a pair beats all of them.",
+        "options": [
+          {
+            "id": "right",
+            "label": "This player bluffs the river far more than most.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "My king kicker beats most of their pairs.",
+            "diagnosis": "threshold_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "I have already called twice.",
+            "diagnosis": "threshold_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Waiting for a better hand to catch them with. Against this player, this is the better hand.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Jacks",
+            "combos": [
+              "AJs",
+              "AJo",
+              "KJs",
+              "KJo",
+              "QJs"
+            ]
+          },
+          {
+            "label": "Overpairs and sets",
+            "combos": [
+              "QQ",
+              "KK",
+              "AA",
+              "88",
+              "33",
+              "J8s"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed straights",
+            "combos": [
+              "QTs",
+              "QTo",
+              "T9s",
+              "T9o",
+              "97s",
+              "76s",
+              "65s"
+            ]
+          },
+          {
+            "label": "Air",
+            "combos": [
+              "KQs",
+              "KQo",
+              "KTs",
+              "A5s",
+              "A6s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_08",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Top pair and a very large bet",
+    "prompt": "$5/$10, 100bb. The button, a regular, bet the flop small and checked the turn. The river puts three to a straight out there and they bet more than the pot.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "BTN",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 11,
+      "board": {
+        "flop": [
+          "Tc",
+          "9d",
+          "4s"
+        ],
+        "turn": "2h",
+        "river": "8c"
+      },
+      "hero_hand": [
+        "Ah",
+        "Th"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "BTN",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "BTN",
+          "action": "bet",
+          "size_pct_pot": 33
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "BTN",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 125
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "FOLD",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "A bet this size says very strong or nothing. On this river there is a lot of very strong and not much nothing, because the usual missed hands just made a straight or a pair. Top pair is only beating the few that are left."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:btn_vs_bb",
+      "concept:bet_size",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 3,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_08_why",
+        "prompt": "What did this river do to their missed hands?",
+        "type": "street_shift",
+        "concept": "bet size",
+        "expected_reasoning": "It completed QJ, J7 and 76 and gave others a pair, so few bluffs remain for a bet this big.",
+        "options": [
+          {
+            "id": "right",
+            "label": "It turned most of them into made hands.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "Nothing. Their draws are still missed.",
+            "diagnosis": "range_construction_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "It made them bluff bigger.",
+            "diagnosis": "pool_assumption_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Having top pair, top kicker and stopping there. The size and the card are the hand you are playing against.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Straights",
+            "combos": [
+              "QJs",
+              "QJo",
+              "J7s",
+              "76s"
+            ]
+          },
+          {
+            "label": "Two pair and sets",
+            "combos": [
+              "T9s",
+              "T8s",
+              "98s",
+              "88",
+              "99",
+              "44"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed hands",
+            "combos": [
+              "KJs",
+              "K7s",
+              "A7s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_09",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Ace-high at a good price",
+    "prompt": "$5/$10, 100bb. UTG, a passive player, bet the flop and checked the turn. The river is a blank and they bet half the pot.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "UTG",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 13,
+      "board": {
+        "flop": [
+          "Kc",
+          "Qd",
+          "6s"
+        ],
+        "turn": "3h",
+        "river": "3c"
+      },
+      "hero_hand": [
+        "As",
+        "Js"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "UTG",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "UTG",
+          "action": "bet",
+          "size_pct_pot": 50
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "UTG",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 50
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "FOLD",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "The price is good and it does not matter. You need to win one time in four, and ace-high beats only the few straight draws that missed. A passive player betting a king-queen board has a king or a queen."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:utg_vs_bb",
+      "concept:price",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_09_why",
+        "prompt": "What does ace-high beat here?",
+        "type": "range_construction",
+        "concept": "price",
+        "expected_reasoning": "Only a few missed straight draws, which is less than the one in four the price asks for.",
+        "options": [
+          {
+            "id": "right",
+            "label": "Only a few missed draws. Not enough, even at this price.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "Most of it, since they checked the turn.",
+            "diagnosis": "range_construction_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "It does not need to. The price makes it a call.",
+            "diagnosis": "threshold_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Calling because it is cheap. A small price on a hand that never wins is still money gone.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Kings",
+            "combos": [
+              "AKs",
+              "AKo",
+              "KQs",
+              "KJs",
+              "KTs",
+              "KQo",
+              "KJo"
+            ]
+          },
+          {
+            "label": "Queens and pairs",
+            "combos": [
+              "AQs",
+              "AQo",
+              "QJs",
+              "JJ"
+            ]
+          },
+          {
+            "label": "Full houses",
+            "combos": [
+              "KK",
+              "QQ",
+              "66"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed straights",
+            "combos": [
+              "JTs",
+              "T9s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  },
+  {
+    "drill_id": "coach_bc_10",
+    "node_id": "bluff_catch_01",
+    "version": "1.0.0",
+    "title": "Second pair and a small bet",
+    "prompt": "$5/$10, 100bb. The button, a regular, bet the flop small and checked the turn. They bet a third of the pot on the river.",
+    "scenario": {
+      "game": "NLHE Cash",
+      "street": "river",
+      "pot_type": "SRP",
+      "players_to_flop": 2,
+      "hero_position": "BB",
+      "villain_position": "BTN",
+      "effective_stack_bb": 100,
+      "pot_size_bb": 11,
+      "board": {
+        "flop": [
+          "Ad",
+          "7s",
+          "3c"
+        ],
+        "turn": "Jc",
+        "river": "6h"
+      },
+      "hero_hand": [
+        "Js",
+        "Ts"
+      ],
+      "action_history": [
+        {
+          "street": "preflop",
+          "player": "BTN",
+          "action": "open",
+          "size_bb": 3
+        },
+        {
+          "street": "preflop",
+          "player": "BB",
+          "action": "call",
+          "size_bb": 3
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "flop",
+          "player": "BTN",
+          "action": "bet",
+          "size_pct_pot": 33
+        },
+        {
+          "street": "flop",
+          "player": "BB",
+          "action": "call"
+        },
+        {
+          "street": "turn",
+          "player": "BB",
+          "action": "check"
+        },
+        {
+          "street": "turn",
+          "player": "BTN",
+          "action": "check"
+        },
+        {
+          "street": "river",
+          "player": "BB",
+          "action": "check"
+        }
+      ]
+    },
+    "decision_point": {
+      "street": "river",
+      "facing": {
+        "action": "bet",
+        "size_pct_pot": 33
+      },
+      "sizing_buttons_enabled": false
+    },
+    "options": [
+      {
+        "key": "FOLD",
+        "label": "Fold"
+      },
+      {
+        "key": "CALL",
+        "label": "Call"
+      },
+      {
+        "key": "RAISE",
+        "label": "Raise"
+      }
+    ],
+    "answer": {
+      "correct": "CALL",
+      "accepted": [],
+      "required_tags": [
+        "bluff_catch_live"
+      ],
+      "explanation": "At this price you only need to be right one time in five. Plenty of kings and queens missed, and second pair beats all of them. You will lose this pot more often than you win it, and the call still makes money."
+    },
+    "tags": [
+      "street:river",
+      "pot:srp",
+      "position:oop",
+      "spot:btn_vs_bb",
+      "concept:price",
+      "decision:bluff_catch",
+      "pool:baseline"
+    ],
+    "difficulty": 2,
+    "diagnostic_prompts": [
+      {
+        "id": "coach_bc_10_why",
+        "prompt": "How often do you have to be right?",
+        "type": "threshold",
+        "concept": "price",
+        "expected_reasoning": "About one time in five, because the bet is small compared with the pot.",
+        "options": [
+          {
+            "id": "right",
+            "label": "About one time in five.",
+            "matches_expected": true
+          },
+          {
+            "id": "wrong_a",
+            "label": "At least half the time.",
+            "diagnosis": "threshold_error"
+          },
+          {
+            "id": "wrong_b",
+            "label": "About one time in three.",
+            "diagnosis": "threshold_error"
+          }
+        ]
+      }
+    ],
+    "coaching_context": {
+      "common_mistake": "Asking whether you are probably ahead. The question is whether you are ahead often enough for the price.",
+      "range_support": {
+        "value_buckets": [
+          {
+            "label": "Aces",
+            "combos": [
+              "AQo",
+              "ATs",
+              "A9s",
+              "A8s",
+              "A5s",
+              "A4s",
+              "A2s"
+            ]
+          },
+          {
+            "label": "Better jacks and more",
+            "combos": [
+              "KJs",
+              "QJs",
+              "77",
+              "A7s",
+              "A6s"
+            ]
+          }
+        ],
+        "bluff_buckets": [
+          {
+            "label": "Missed broadways",
+            "combos": [
+              "KQs",
+              "KQo",
+              "KTs",
+              "QTs"
+            ]
+          },
+          {
+            "label": "Missed connectors",
+            "combos": [
+              "98s",
+              "54s",
+              "T9s",
+              "T8s"
+            ]
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "source": "ai_generated",
+      "loop_ready": true
+    }
+  }
+]

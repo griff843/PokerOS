@@ -367,6 +367,8 @@ export const MetadataSchema = z.object({
   updated_at: z.string().datetime().optional(),
   source_hand_id: z.string().optional(),
   notes: z.array(z.string()).optional(),
+  /** Written and edited for the daily loop: short, no answer in the prompt, one clear reason. */
+  loop_ready: z.boolean().optional(),
   /** Why the answer should be believed. "solver" requires a real, recorded run. */
   provenance: z.object({
     basis: z.enum(["solver", "consensus"]),

@@ -42,7 +42,7 @@ It should be updated as development progresses.
 | Honest missing-data handling | Complete | |
 | Replay streets | Complete | |
 | Drill truth labels | Complete | `packages/core/src/drill-truth.ts`, `pnpm audit:truth` |
-| Mixed strategy framing | Partial | `apps/table-sim/src/lib/learning-transparency.ts` renders `strategy_mix`, but 0 of 289 drills carry one. Issue #24. |
+| Mixed strategy framing | Partial | `apps/table-sim/src/lib/learning-transparency.ts` renders `strategy_mix`, but 0 of 299 drills carry one. Issue #24. |
 | Solver frequency display | Missing | No solver output exists in the repo. `metadata.provenance.basis: "solver"` is reserved for a real, recorded run. |
 
 ## Player Intelligence
@@ -59,7 +59,7 @@ It should be updated as development progresses.
 
 | Capability | Status | Proof, or what is missing |
 |---|---|---|
-| Range-aware explanation text | Partial | `packages/core/src/drill-coach.ts`. 141 of 289 drills have a range. |
+| Range-aware explanation text | Partial | `packages/core/src/drill-coach.ts`. 151 of 299 drills have a range. |
 | Visible combo ranges | Complete | `apps/table-sim/src/components/coach/RangeGrid.tsx` |
 | Value/bluff bucket visualization | Complete | Same grid, fed by `apps/table-sim/src/lib/range-view.ts`. Only on the daily loop. The older review screens still list ranges as text. Issue #19. |
 | Blocker-aware explanations | Partial | Written per drill. Hands the player holds are removed from the grid, but blocker value is not computed. |
@@ -79,17 +79,17 @@ It should be updated as development progresses.
 |---|---|---|
 | Reasoning prompts | Complete | `packages/core/src/reason-check.ts` on the daily loop, `apps/table-sim/src/components/play/CoachingPanel.tsx` on the older table |
 | Misunderstanding classification | Complete | The chosen reason is saved as a diagnosis: `createDiagnosis` path in `packages/db/src/repository.ts`, table `coaching_diagnoses` |
-| Concept misunderstanding detection | Partial | Needs an authored question. 139 of 289 drills have one. The daily loop deals only drills with a confirmed answer. Issue #18. |
+| Concept misunderstanding detection | Partial | Needs an authored question. 149 of 299 drills have one. The daily loop deals only drills with a confirmed answer. Issue #18. |
 
 ## Content Depth
 
 | Capability | Status | Proof, or what is missing |
 |---|---|---|
 | Rich drill schema | Complete | `packages/core/src/schemas.ts`, `docs/content/DRILL_SCHEMA.md` |
-| Action history per drill | Partial | 264 of 289 |
-| Strategy mix per drill | Missing | 0 of 289. Issue #24. |
-| Coaching context per drill | Partial | 264 of 289 |
-| Confirmed answers | Partial | `pnpm audit:truth`: 69 checked by arithmetic, 24 standard theory, 171 unconfirmed, 25 pulled. Only the first two groups are dealt in the daily loop. |
+| Action history per drill | Partial | 274 of 299 |
+| Strategy mix per drill | Missing | 0 of 299. Issue #24. |
+| Coaching context per drill | Partial | 274 of 299 |
+| Confirmed answers | Partial | `pnpm audit:truth`: 79 checked by arithmetic, 24 standard theory, 171 unconfirmed, 25 pulled. The daily loop deals 58, all from the first two groups and all edited for it (`metadata.loop_ready`). Many older checked drills reach the right action with a wordy or partly wrong explanation, so they stay out until someone rewrites them. |
 
 ## Real Hand Analysis
 
